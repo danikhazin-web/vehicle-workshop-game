@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>סדנת הרכב – שדרוג, השכרה וליגת חנויות (v9.0)</title>
+  <title>Vehicle Workshop – VIP, Rentals & League (v10.0)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -28,7 +28,7 @@
       padding: 12px;
       line-height: 1.45;
     }
-    .container { max-width: 760px; margin: 0 auto; padding-bottom: 40px; }
+    .container { max-width: 780px; margin: 0 auto; padding-bottom: 44px; }
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -54,8 +54,9 @@
     .badge.purple { background: rgba(139,92,246,0.15); border-color: rgba(139,92,246,0.4); color: #c4b5fd; }
     .badge.blue { background: rgba(59,130,246,0.15); border-color: rgba(59,130,246,0.4); color: #93c5fd; }
     .badge.cyan { background: rgba(6,182,212,0.15); border-color: rgba(6,182,212,0.4); color: #67e8f9; }
-    h1 { margin: 4px 0 6px; font-size: 22px; }
-    h2 { margin: 0 0 10px; font-size: 17px; display: flex; align-items: center; justify-content: space-between; }
+    .badge.red { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.4); color: #fca5a5; }
+    h1 { margin: 4px 0 6px; font-size: 21px; }
+    h2 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     h3 { margin: 0 0 8px; font-size: 15px; }
     .subtitle { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
     .stats-grid {
@@ -71,7 +72,7 @@
       padding: 10px;
     }
     .stat-label { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
-    .stat-val { font-size: 16px; font-weight: 800; }
+    .stat-val { font-size: 15px; font-weight: 800; }
     .btn {
       border: none;
       border-radius: 10px;
@@ -97,7 +98,6 @@
     .btn-cyan { background: linear-gradient(135deg, #06b6d4, #0891b2); border: none; color: #082f49; }
     .btn-red { background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
     .btn-sm { padding: 6px 9px; font-size: 12px; border-radius: 8px; }
-    .btn-block { width: 100%; }
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -105,7 +105,7 @@
       margin-bottom: 12px;
     }
     .tab-btn {
-      padding: 10px 6px;
+      padding: 9px 6px;
       border-radius: 11px;
       background: var(--card);
       border: 1px solid var(--border);
@@ -123,6 +123,13 @@
     .car-card {
       background: var(--card-2);
       border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .vip-card {
+      background: linear-gradient(145deg, rgba(139,92,246,0.14), rgba(245,158,11,0.08));
+      border: 1px solid rgba(245,158,11,0.45);
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 10px;
@@ -219,13 +226,14 @@
     }
     .log-item { padding: 4px 0; border-bottom: 1px dashed rgba(148,163,184,0.18); }
     .log-item:last-child { border-bottom: none; }
-    select, input[type="text"] {
+    select {
       background: #0d1527;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 7px 10px;
+      padding: 6px 9px;
       font-size: 12px;
+      font-weight: 700;
     }
     .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .dyno-bar-wrap { background: #0d1527; border-radius: 8px; height: 10px; overflow: hidden; margin: 6px 0; border: 1px solid var(--border); }
@@ -237,18 +245,21 @@
   <!-- Header & Dashboard -->
   <div class="panel">
     <div class="badges">
-      <span class="badge green" id="verBadge">גרסה 9.0 - אימפריה והשכרות</span>
-      <span class="badge amber" id="rankBadge">מקום #9 בליגת החנויות</span>
-      <span class="badge purple" id="repBadge">מוניטין 50/100</span>
-      <span class="badge cyan" id="weatherBadge">☀️ שמשי ויבש</span>
+      <span class="badge green" id="verBadge">v10.0</span>
+      <span class="badge blue" id="wsLevelBadge">סדנה רמה 1</span>
+      <span class="badge amber" id="rankBadge">#9</span>
+      <span class="badge purple" id="repBadge">50/100</span>
       <select id="langSelect" onchange="changeLang(this.value)">
         <option value="he">🇮🇱 עברית</option>
+        <option value="ru">🇷🇺 Русский</option>
         <option value="en">🇺🇸 English</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="de">🇩🇪 Deutsch</option>
       </select>
     </div>
 
-    <h1 id="gameTitle">סדנת הרכב – שדרוג, מכירה והשכרה</h1>
-    <p class="subtitle" id="gameSub">נהל גאראז', שפר מנועים בדיינו, השכר רכבים לתקופה קצובה עם החזרה אוטומטית, והתחרה מול 8 חנויות יריבות!</p>
+    <h1 id="gameTitle">סדנת הרכב – שדרוג, VIP והשכרה</h1>
+    <p class="subtitle" id="gameSub">שדרג את רמת הסדנה כדי לפתוח שיפורים מתקדמים לרכבים, השלם בקשות VIP, השכר רכבים והתחרה בליגת החנויות!</p>
 
     <div class="stats-grid">
       <div class="stat-box">
@@ -256,38 +267,42 @@
         <div class="stat-val" style="color:#34d399;" id="statCash">🪙 1,500</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label" id="lblDay">יום / הוצאות נטו / הכנסת השכרה</div>
-        <div class="stat-val" id="statDay">יום 1 • 60- / 0+</div>
+        <div class="stat-label" id="lblDay">יום / הוצאות / השכרה</div>
+        <div class="stat-val" id="statDay">1 • 60- / 0+</div>
       </div>
       <div class="stat-box">
         <div class="stat-label" id="lblCounts">נמכרו / גאראז' / מושכרים</div>
         <div class="stat-val" id="statCounts">0 / 0 / 0</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label" id="lblProfit">רווח מצטבר / קיבולת גאראז'</div>
-        <div class="stat-val" id="statProfit">🪙 0+ / 3 מקומות</div>
+        <div class="stat-label" id="lblCap">תקרת שיפור רכב / קיבולת</div>
+        <div class="stat-val" id="statCap">רמה 2 / 3 מק'</div>
       </div>
     </div>
 
     <div class="flex-between">
       <button class="btn btn-amber" style="flex:1;" onclick="nextDay()" id="btnNextDay">⏭️ יום הבא</button>
-      <button class="btn" onclick="quickRepairJob()" id="btnQuickJob">🔧 תיקון מהיר (+140)</button>
-      <button class="btn btn-purple" onclick="openTrivia()">🧠 טריוויה (+150)</button>
+      <button class="btn" onclick="quickRepairJob()" id="btnQuickJob">🔧 תיקון מהיר</button>
+      <button class="btn btn-purple" onclick="openTrivia()" id="btnTrivia">🧠 טריוויה (+150)</button>
     </div>
   </div>
 
   <!-- Navigation Tabs -->
   <div class="tabs">
-    <button class="tab-btn active" id="tab-garage" onclick="setTab('garage')">🏠 גאראז' והשכרות</button>
-    <button class="tab-btn" id="tab-market" onclick="setTab('market')">🛒 שוק, יבוא ומכרזים</button>
-    <button class="tab-btn" id="tab-rivals" onclick="setTab('rivals')">🏆 טבלת חנויות מתחרות</button>
-    <button class="tab-btn" id="tab-dyno" onclick="setTab('dyno')">⚡ דיינו ומפות ECU</button>
-    <button class="tab-btn" id="tab-staff" onclick="setTab('staff')">👷 צוות, מחסן והרחבה</button>
-    <button class="tab-btn" id="tab-log" onclick="setTab('log')">📋 יומן וגיבוי</button>
+    <button class="tab-btn active" id="tab-garage" onclick="setTab('garage')">🏠 גאראז'</button>
+    <button class="tab-btn" id="tab-vip" onclick="setTab('vip')">👑 בקשות VIP</button>
+    <button class="tab-btn" id="tab-market" onclick="setTab('market')">🛒 שוק ומכרזים</button>
+    <button class="tab-btn" id="tab-rivals" onclick="setTab('rivals')">🏆 חנויות מתחרות</button>
+    <button class="tab-btn" id="tab-dyno" onclick="setTab('dyno')">⚡ דיינו ו-ECU</button>
+    <button class="tab-btn" id="tab-staff" onclick="setTab('staff')">🏗️ שדרוג סדנה וצוות</button>
+  </div>
+  <div style="margin-bottom:10px; text-align:end;">
+    <button class="btn btn-sm" id="tab-log" onclick="setTab('log')">📋 יומן וגיבוי שמירה</button>
   </div>
 
   <!-- Tab Contents -->
   <div id="view-garage" class="tab-view"></div>
+  <div id="view-vip" class="tab-view" style="display:none;"></div>
   <div id="view-market" class="tab-view" style="display:none;"></div>
   <div id="view-rivals" class="tab-view" style="display:none;"></div>
   <div id="view-dyno" class="tab-view" style="display:none;"></div>
@@ -298,48 +313,258 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY = "vehicle_workshop_v9_save";
+const STORAGE_KEY = "vehicle_workshop_v10_save";
+
+const I18N = {
+  he: {
+    ver: "גרסה 10.0 - VIP ורמות סדנה",
+    title: "סדנת הרכב – שדרוג, VIP והשכרה",
+    sub: "שדרג את רמת הסדנה כדי לפתוח שיפורים מתקדמים לכל רכב, השלם בקשות VIP, השכר רכבים והתחרה מול 8 חנויות יריבות!",
+    cash: "קופה זמינה",
+    dayExpRent: "יום / הוצאות / הכנסת השכרה",
+    counts: "נמכרו / גאראז' / מושכרים",
+    cap: "תקרת שיפור רכב / קיבולת",
+    nextDay: "⏭️ יום הבא",
+    quickJob: "🔧 תיקון מהיר",
+    trivia: "🧠 טריוויה (+150)",
+    tGarage: "🏠 גאראז' והשכרה",
+    tVip: "👑 בקשות VIP",
+    tMarket: "🛒 שוק ומכרזים",
+    tRivals: "🏆 חנויות מתחרות",
+    tDyno: "⚡ דיינו ו-ECU",
+    tStaff: "🏗️ רמת סדנה וצוות",
+    tLog: "📋 יומן וגיבוי שמירה",
+    wsLevel: "סדנה רמה",
+    maxCarUpg: "תקרת שיפור רכב: רמה",
+    rankFmt: "מקום #{r} מתוך {t} בליגה",
+    repFmt: "מוניטין {rep}/100",
+    emptyGarage: "אין כרגע רכבים בגאראז'. היכנס לשוק כדי לקנות רכב ולהתחיל לשפר!",
+    upgradeCarBtn: "⬆️ שפר רכב",
+    capReachedBtn: "🔒 הגעת לתקרת הסדנה",
+    sellBtn: "💰 מכור",
+    rentTitle: "🔑 השכרה לתקופה קצובה (חוזר אוטומטית לגאראז'):",
+    days: "ימים",
+    perDay: "/יום",
+    inGarage: "בגאראז'",
+    rented: "בהשכרה",
+    vipHeader: "👑 הזמנות לקוחות VIP מיוחדות",
+    vipSub: "הכן רכב בגאראז' שעומד בכל הדרישות של לקוח ה-VIP כדי לקבל בונוס כספי ומוניטין ענק!",
+    deliverVip: "👑 מסור רכב תואם",
+    noMatchingCar: "אין רכב פנוי שעומד בדרישות",
+    wsUpgradeTitle: "🏗️ שדרוג רמת הסדנה (מעלה תקרת שיפור לרכבים)",
+    wsUpgradeDesc: "רמת הסדנה קובעת עד איזו רמה אפשר לשפר כל רכב שקנית!",
+    upgradeWsBtn: "שדרג סדנה לרמה",
+    maxWsReached: "הסדנה ברמה המקסימלית (5)!"
+  },
+  ru: {
+    ver: "Версия 10.0 - VIP и Уровни",
+    title: "Автомастерская – Тюнинг, VIP и Аренда",
+    sub: "Повышайте уровень мастерской для глубокого тюнинга авто, выполняйте VIP-заказы, сдавайте машины в аренду и побеждайте конкурентов!",
+    cash: "Баланс кассы",
+    dayExpRent: "День / Расходы / Аренда",
+    counts: "Продано / Гараж / В аренде",
+    cap: "Лимит тюнинга / Места",
+    nextDay: "⏭️ След. день",
+    quickJob: "🔧 Быстрый ремонт",
+    trivia: "🧠 Викторина (+150)",
+    tGarage: "🏠 Гараж и Аренда",
+    tVip: "👑 VIP-заказы",
+    tMarket: "🛒 Рынок и Аукцион",
+    tRivals: "🏆 Конкуренты",
+    tDyno: "⚡ Дино и ECU",
+    tStaff: "🏗️ Уровень и Штат",
+    tLog: "📋 Журнал и Бэкап",
+    wsLevel: "Мастерская ур.",
+    maxCarUpg: "Лимит авто: ур.",
+    rankFmt: "Место #{r} из {t} в лиге",
+    repFmt: "Репутация {rep}/100",
+    emptyGarage: "В гараже пока нет машин. Купите первый автомобиль на рынке!",
+    upgradeCarBtn: "⬆️ Улучшить авто",
+    capReachedBtn: "🔒 Лимит мастерской",
+    sellBtn: "💰 Продать",
+    rentTitle: "🔑 Сдать в аренду на срок (авто-возврат в гараж):",
+    days: "дн.",
+    perDay: "/день",
+    inGarage: "В гараже",
+    rented: "В аренде",
+    vipHeader: "👑 Особые VIP-заказы клиентов",
+    vipSub: "Подготовьте машину под точные требования VIP-клиента и получите огромный бонус к цене и репутации!",
+    deliverVip: "👑 Передать авто VIP",
+    noMatchingCar: "Нет подходящего авто в гараже",
+    wsUpgradeTitle: "🏗️ Улучшение уровня мастерской (повышает лимит тюнинга авто)",
+    wsUpgradeDesc: "Уровень мастерской определяет, до какого уровня можно прокачать купленный автомобиль!",
+    upgradeWsBtn: "Улучшить до ур.",
+    maxWsReached: "Максимальный уровень мастерской (5)!"
+  },
+  en: {
+    ver: "v10.0 - VIP & Workshop Tiers",
+    title: "Vehicle Workshop – Tune, VIP & Rent",
+    sub: "Upgrade your workshop level to unlock higher car upgrade tiers, complete VIP requests, rent out vehicles, and top the rival league!",
+    cash: "Available Cash",
+    dayExpRent: "Day / Expenses / Rental",
+    counts: "Sold / Garage / Rented",
+    cap: "Car Upgrade Cap / Slots",
+    nextDay: "⏭️ Next Day",
+    quickJob: "🔧 Quick Repair",
+    trivia: "🧠 Trivia (+150)",
+    tGarage: "🏠 Garage & Rent",
+    tVip: "👑 VIP Requests",
+    tMarket: "🛒 Market & Salvage",
+    tRivals: "🏆 Rival Shops",
+    tDyno: "⚡ Dyno & ECU",
+    tStaff: "🏗️ Workshop & Staff",
+    tLog: "📋 Log & Save Backup",
+    wsLevel: "Workshop Lv.",
+    maxCarUpg: "Car Cap: Lv.",
+    rankFmt: "Rank #{r} of {t} in League",
+    repFmt: "Reputation {rep}/100",
+    emptyGarage: "No cars in your garage yet. Visit the Market to buy your first vehicle!",
+    upgradeCarBtn: "⬆️ Upgrade Car",
+    capReachedBtn: "🔒 Workshop Cap Reached",
+    sellBtn: "💰 Sell",
+    rentTitle: "🔑 Rent out for fixed days (auto-returns to garage):",
+    days: "days",
+    perDay: "/day",
+    inGarage: "In Garage",
+    rented: "Rented Out",
+    vipHeader: "👑 Exclusive VIP Client Requests",
+    vipSub: "Build a car matching every requirement of a VIP buyer for huge cash payouts and reputation!",
+    deliverVip: "👑 Deliver Matching Car",
+    noMatchingCar: "No available car meets specs",
+    wsUpgradeTitle: "🏗️ Upgrade Workshop Level (Raises Car Upgrade Cap)",
+    wsUpgradeDesc: "Your Workshop Level sets the maximum upgrade level any purchased car can reach!",
+    upgradeWsBtn: "Upgrade Workshop to Lv.",
+    maxWsReached: "Max Workshop Level (5) Reached!"
+  },
+  es: {
+    ver: "v10.0 - VIP y Niveles",
+    title: "Taller Vehicular – Mejora, VIP y Alquiler",
+    sub: "¡Sube el nivel de tu taller para desbloquear mejoras de autos, cumple pedidos VIP, alquila coches y lidera la liga!",
+    cash: "Caja Disponible",
+    dayExpRent: "Día / Gastos / Alquiler",
+    counts: "Vendidos / Garaje / Alquilados",
+    cap: "Límite Mejora / Plazas",
+    nextDay: "⏭️ Siguiente Día",
+    quickJob: "🔧 Reparación Rápida",
+    trivia: "🧠 Trivia (+150)",
+    tGarage: "🏠 Garaje y Alquiler",
+    tVip: "👑 Pedidos VIP",
+    tMarket: "🛒 Mercado",
+    tRivals: "🏆 Tiendas Rivales",
+    tDyno: "⚡ Dyno y ECU",
+    tStaff: "🏗️ Taller y Equipo",
+    tLog: "📋 Registro y Copia",
+    wsLevel: "Taller Nv.",
+    maxCarUpg: "Límite Auto: Nv.",
+    rankFmt: "Puesto #{r} de {t}",
+    repFmt: "Reputación {rep}/100",
+    emptyGarage: "No hay coches en el garaje. ¡Compra uno en el Mercado!",
+    upgradeCarBtn: "⬆️ Mejorar Auto",
+    capReachedBtn: "🔒 Límite del Taller",
+    sellBtn: "💰 Vender",
+    rentTitle: "🔑 Alquilar por días (vuelve solo al garaje):",
+    days: "días",
+    perDay: "/día",
+    inGarage: "En Garaje",
+    rented: "Alquilado",
+    vipHeader: "👑 Pedidos Exclusivos VIP",
+    vipSub: "¡Prepara un auto que cumpla los requisitos VIP para ganar un gran bono!",
+    deliverVip: "👑 Entregar Auto VIP",
+    noMatchingCar: "Ningún auto cumple",
+    wsUpgradeTitle: "🏗️ Subir Nivel del Taller (Amplía límite de mejora)",
+    wsUpgradeDesc: "¡El nivel del taller define hasta qué nivel puedes mejorar tus coches!",
+    upgradeWsBtn: "Subir Taller a Nv.",
+    maxWsReached: "¡Nivel máximo alcanzado (5)!"
+  },
+  de: {
+    ver: "v10.0 - VIP & Werkstatt-Stufen",
+    title: "KFZ-Werkstatt – Tuning, VIP & Vermietung",
+    sub: "Verbessere deine Werkstatt-Stufe für höhere Auto-Upgrades, erfülle VIP-Aufträge, vermiete Autos und führe die Liga an!",
+    cash: "Kontostand",
+    dayExpRent: "Tag / Kosten / Miete",
+    counts: "Verkauft / Garage / Vermietet",
+    cap: "Tuning-Limit / Plätze",
+    nextDay: "⏭️ Nächster Tag",
+    quickJob: "🔧 Schnellreparatur",
+    trivia: "🧠 Quiz (+150)",
+    tGarage: "🏠 Garage & Miete",
+    tVip: "👑 VIP-Anfragen",
+    tMarket: "🛒 Markt & Auktion",
+    tRivals: "🏆 Rivalen-Liga",
+    tDyno: "⚡ Dyno & ECU",
+    tStaff: "🏗️ Werkstatt & Team",
+    tLog: "📋 Protokoll & Backup",
+    wsLevel: "Werkstatt St.",
+    maxCarUpg: "Auto-Limit: St.",
+    rankFmt: "Platz #{r} von {t}",
+    repFmt: "Ruf {rep}/100",
+    emptyGarage: "Keine Fahrzeuge in der Garage. Kaufe ein Auto auf dem Markt!",
+    upgradeCarBtn: "⬆️ Auto verbessern",
+    capReachedBtn: "🔒 Werkstatt-Limit",
+    sellBtn: "💰 Verkaufen",
+    rentTitle: "🔑 Vermieten (kehrt automatisch in die Garage zurück):",
+    days: "Tage",
+    perDay: "/Tag",
+    inGarage: "In Garage",
+    rented: "Vermietet",
+    vipHeader: "👑 Exklusive VIP-Kundenanfragen",
+    vipSub: "Bereite ein Fahrzeug nach VIP-Vorgaben vor und kassiere einen hohen Bonus!",
+    deliverVip: "👑 VIP-Auto liefern",
+    noMatchingCar: "Kein passendes Auto",
+    wsUpgradeTitle: "🏗️ Werkstatt-Stufe erhöhen (Erhöht Auto-Limit)",
+    wsUpgradeDesc: "Deine Werkstatt-Stufe bestimmt das maximale Upgrade-Level deiner Fahrzeuge!",
+    upgradeWsBtn: "Werkstatt auf St.",
+    maxWsReached: "Maximale Werkstatt-Stufe (5)!"
+  }
+};
+
+function t(key) {
+  const dict = I18N[state.lang] || I18N.he;
+  return dict[key] || I18N.he[key] || key;
+}
+
+const WORKSHOP_TIERS = [
+  { level: 1, name: "סדנה שכונתית", maxCarLevel: 2, upgradeCost: 0 },
+  { level: 2, name: "מוסך משודרג", maxCarLevel: 4, upgradeCost: 1100 },
+  { level: 3, name: "מרכז טיונינג אזורי", maxCarLevel: 6, upgradeCost: 2400 },
+  { level: 4, name: "סדנת פרימיום וביצועים", maxCarLevel: 8, upgradeCost: 4500 },
+  { level: 5, name: "אימפריית על ודיינו", maxCarLevel: 10, upgradeCost: 8000 }
+];
 
 const CAR_TEMPLATES = [
-  { name: "מאזדה 3 ספורט", baseHp: 155, baseCost: 650, origin: "מקומי", tier: 1 },
-  { name: "פולקסווגן גולף GTI", baseHp: 220, baseCost: 1150, origin: "אירופה", tier: 2 },
-  { name: "הונדה סיוויק טייפ-R", baseHp: 260, baseCost: 1450, origin: "יבוא יפן", tier: 2 },
-  { name: "ב.מ.וו 330i טורבו", baseHp: 255, baseCost: 1650, origin: "אירופה", tier: 2 },
-  { name: "סובארו WRX STI", baseHp: 300, baseCost: 2100, origin: "יבוא יפן", tier: 3 },
-  { name: "פורד מוסטנג GT V8", baseHp: 420, baseCost: 2900, origin: "יבוא ארה\"ב", tier: 3 },
-  { name: "ניסאן GT-R ניסמו", baseHp: 565, baseCost: 4800, origin: "יבוא יפן", tier: 4 },
-  { name: "פורשה 911 קאררה S", baseHp: 450, baseCost: 4400, origin: "אירופה", tier: 4 }
+  { name: "Mazda 3 Sport", baseHp: 155, baseCost: 650, origin: "Local" },
+  { name: "VW Golf GTI", baseHp: 220, baseCost: 1150, origin: "Europe" },
+  { name: "Honda Civic Type-R", baseHp: 260, baseCost: 1450, origin: "JDM Import" },
+  { name: "BMW 330i Turbo", baseHp: 255, baseCost: 1650, origin: "Europe" },
+  { name: "Subaru WRX STI", baseHp: 300, baseCost: 2100, origin: "JDM Import" },
+  { name: "Ford Mustang GT V8", baseHp: 420, baseCost: 2900, origin: "USA Import" },
+  { name: "Nissan GT-R Nismo", baseHp: 565, baseCost: 4800, origin: "JDM Import" },
+  { name: "Porsche 911 Carrera S", baseHp: 450, baseCost: 4400, origin: "Europe" }
 ];
 
 const INITIAL_RIVALS = [
-  { id: "r1", name: "טורבו קינג מוטורס", specialty: "טיונינג ודיינו", netWorth: 2400, rep: 54, carsSold: 2, aggression: 1.05 },
-  { id: "r2", name: "יבוא ישיר טוקיו", specialty: "רכבי JDM נדירים", netWorth: 3600, rep: 61, carsSold: 3, aggression: 1.12 },
-  { id: "r3", name: "אוטו-בוטיק תל אביב", specialty: "עיצוב פנים ויוקרה", netWorth: 4900, rep: 66, carsSold: 4, aggression: 1.18 },
-  { id: "r4", name: "אחים לוי – מציאות", specialty: "שיקום רכבי מכרז", netWorth: 1950, rep: 48, carsSold: 3, aggression: 1.02 },
-  { id: "r5", name: "אפקס דריפט גאראז'", specialty: "הנעה אחורית ומסלול", netWorth: 6200, rep: 72, carsSold: 5, aggression: 1.24 },
-  { id: "r6", name: "יורו-פרפורמנס", specialty: "רכבי ספורט גרמניים", netWorth: 8100, rep: 78, carsSold: 6, aggression: 1.30 },
-  { id: "r7", name: "אימפריית ההשכרה VIP", specialty: "ציי השכרה לטווח קצר", netWorth: 10500, rep: 83, carsSold: 8, aggression: 1.35 },
-  { id: "r8", name: "אגדת המסלול – אלוף הליגה", specialty: "מכונות על ודיינו קיצוני", netWorth: 14500, rep: 91, carsSold: 11, aggression: 1.42 }
-];
-
-const TRIVIA_BANK = [
-  { q: "מה תפקיד האינטרקולר במנוע טורבו?", a: ["קירור האוויר הדחוס לפני כניסתו למנוע", "העלאת לחץ השמן בגיר", "קירור נוזל הבלמים"], c: 0 },
-  { q: "מה משמעות יחס דחיסה גבוה יותר במנוע בנזין?", a: ["נצילות גבוהה יותר אך רגישות לדטונציה", "פחות כוח בסל\"ד גבוה", "ביטול הצורך במערכת הצתה"], c: 0 },
-  { q: "איזה רכיב מודד את כמות האוויר הנכנסת למנוע?", a: ["חיישן MAF", "אלטרנטור", "משאבת הגה"], c: 0 },
-  { q: "מה היתרון העיקרי של דיפרנציאל מוגבל החלקה (LSD)?", a: ["חלוקת מומנט יעילה בין הגלגלים בפניות", "הקטנת נפח תא המטען", "חיסכון במים לוישרים"], c: 0 }
+  { id: "r1", name: "Turbo King Motors", specialty: "Dyno & Tuning", netWorth: 2400, rep: 54, carsSold: 2, aggression: 1.05 },
+  { id: "r2", name: "Tokyo Direct JDM", specialty: "JDM Imports", netWorth: 3600, rep: 61, carsSold: 3, aggression: 1.12 },
+  { id: "r3", name: "Auto-Boutique VIP", specialty: "Luxury Interiors", netWorth: 4900, rep: 66, carsSold: 4, aggression: 1.18 },
+  { id: "r4", name: "Levy Salvage Bros", specialty: "Auction Rebuilds", netWorth: 1950, rep: 48, carsSold: 3, aggression: 1.02 },
+  { id: "r5", name: "Apex Drift Garage", specialty: "Track & Drift", netWorth: 6200, rep: 72, carsSold: 5, aggression: 1.24 },
+  { id: "r6", name: "Euro-Performance", specialty: "German Sports", netWorth: 8100, rep: 78, carsSold: 6, aggression: 1.30 },
+  { id: "r7", name: "VIP Fleet Rentals", specialty: "Short-Term Fleet", netWorth: 10500, rep: 83, carsSold: 8, aggression: 1.35 },
+  { id: "r8", name: "Track Legend – Champion", specialty: "Supercars & Dyno", netWorth: 14500, rep: 91, carsSold: 11, aggression: 1.42 }
 ];
 
 const ECU_MAPS = {
-  eco: { name: "מפת השכרה וחיסכון", hpMult: 0.96, wearMult: 0.5, rentBonus: 1.15, sellBonus: 1.0 },
-  street: { name: "מפת כביש מאוזנת", hpMult: 1.05, wearMult: 1.0, rentBonus: 1.05, sellBonus: 1.12 },
-  track: { name: "מפת מסלול פול-בוסט", hpMult: 1.18, wearMult: 1.8, rentBonus: 0.9, sellBonus: 1.26 }
+  eco: { name: "ECO / Rent Map", hpMult: 0.96, wearMult: 0.5, rentBonus: 1.16, sellBonus: 1.0 },
+  street: { name: "Street Balanced", hpMult: 1.05, wearMult: 1.0, rentBonus: 1.05, sellBonus: 1.12 },
+  track: { name: "Track Full-Boost", hpMult: 1.18, wearMult: 1.8, rentBonus: 0.9, sellBonus: 1.26 }
 };
 
 function defaultState() {
   return {
-    version: "9.0",
+    version: "10.0",
     lang: "he",
-    shopName: "הסדנה שלי",
+    shopName: "My Workshop",
+    workshopLevel: 1,
     cash: 1500,
     totalProfit: 0,
     day: 1,
@@ -348,20 +573,16 @@ function defaultState() {
     garageCapacity: 3,
     quickJobsLeft: 2,
     triviaUsedToday: false,
-    weather: "שמשי ויבש",
-    partsStock: { turbo: 1, interior: 1, brakes: 1 },
-    partPrices: { turbo: 240, interior: 180, brakes: 150 },
-    staff: {
-      mechanic: 0, // reduces repair & upgrade costs
-      interiorPro: 0, // increases interior & rental appeal
-      tuner: 0 // increases dyno & ECU output
-    },
+    partsStock: { turbo: 1, interior: 1 },
+    partPrices: { turbo: 240, interior: 180 },
+    staff: { mechanic: 0, interiorPro: 0, tuner: 0 },
     cars: [],
     marketOffers: [],
+    vipRequests: [],
     rivals: JSON.parse(JSON.stringify(INITIAL_RIVALS)),
     selectedDynoCarId: null,
     activeTab: "garage",
-    logs: ["יום 1: ברוכים הבאים לגרסה 9.0! תוכל למכור רכבים, להשכיר אותם לתקופה קצובה ולהתחרות בליגת החנויות."]
+    logs: ["Day 1: Welcome to v10.0! Upgrade your workshop level to unlock higher vehicle upgrade levels, fulfill VIP orders, and rent cars!"]
   };
 }
 
@@ -369,59 +590,57 @@ let state = loadState();
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("vehicle_workshop_v9_save");
     if (!raw) {
       const s = defaultState();
       s.marketOffers = generateMarketOffers(1);
+      s.vipRequests = generateVipRequests(1, 1);
       return s;
     }
     const parsed = JSON.parse(raw);
-    const base = defaultState();
-    // Safe migration from older structures
-    const merged = Object.assign({}, base, parsed);
-    merged.version = "9.0";
+    const merged = Object.assign({}, defaultState(), parsed);
+    merged.version = "10.0";
+    merged.workshopLevel = Math.max(1, Math.min(5, Number(merged.workshopLevel) || 1));
     if (!Array.isArray(merged.rivals) || merged.rivals.length === 0) {
       merged.rivals = JSON.parse(JSON.stringify(INITIAL_RIVALS));
     }
     if (!Array.isArray(merged.cars)) merged.cars = [];
     merged.cars = merged.cars.map(c => ({
       id: c.id || ("car_" + Math.random().toString(36).slice(2, 8)),
-      name: c.name || "רכב סדנה",
-      origin: c.origin || "מקומי",
+      name: c.name || "Workshop Car",
+      origin: c.origin || "Local",
       hp: Number(c.hp) || 160,
       condition: Math.max(10, Math.min(100, Number(c.condition) || 70)),
       interior: Math.max(10, Math.min(100, Number(c.interior) || 60)),
-      tuningLevel: Number(c.tuningLevel) || 0,
+      upgradeLevel: Number(c.upgradeLevel !== undefined ? c.upgradeLevel : (c.tuningLevel || 0)),
       ecuMap: c.ecuMap && ECU_MAPS[c.ecuMap] ? c.ecuMap : "street",
       invested: Number(c.invested) || 600,
       isSalvage: Boolean(c.isSalvage),
       inspected: c.inspected !== undefined ? Boolean(c.inspected) : true,
-      rental: c.rental || null, // { active: true, daysLeft: 3, totalDays: 3, dailyRate: 140, earnedSoFar: 0, renterName: "..." }
+      rental: c.rental || null,
       totalRentalEarned: Number(c.totalRentalEarned) || 0
     }));
     if (!Array.isArray(merged.marketOffers) || merged.marketOffers.length === 0) {
       merged.marketOffers = generateMarketOffers(merged.day);
     }
-    if (!merged.partsStock) merged.partsStock = { turbo: 1, interior: 1, brakes: 1 };
-    if (!merged.partPrices) merged.partPrices = { turbo: 240, interior: 180, brakes: 150 };
-    if (!merged.staff) merged.staff = { mechanic: 0, interiorPro: 0, tuner: 0 };
-    if (!Array.isArray(merged.logs)) merged.logs = [];
+    if (!Array.isArray(merged.vipRequests) || merged.vipRequests.length === 0) {
+      merged.vipRequests = generateVipRequests(merged.day, merged.workshopLevel);
+    }
     return merged;
   } catch (e) {
     const s = defaultState();
     s.marketOffers = generateMarketOffers(1);
+    s.vipRequests = generateVipRequests(1, 1);
     return s;
   }
 }
 
 function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch (e) {}
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 
 function addLog(msg) {
-  state.logs.unshift(`יום ${state.day}: ${msg}`);
+  state.logs.unshift(`Day ${state.day}: ${msg}`);
   if (state.logs.length > 50) state.logs.pop();
 }
 
@@ -433,19 +652,24 @@ function showToast(msg) {
   window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
 }
 
+function getWorkshopMaxCarLevel() {
+  const tier = WORKSHOP_TIERS.find(w => w.level === state.workshopLevel) || WORKSHOP_TIERS[0];
+  return tier.maxCarLevel;
+}
+
 function generateMarketOffers(day) {
   const offers = [];
   for (let i = 0; i < 4; i++) {
     const tpl = CAR_TEMPLATES[Math.floor(Math.random() * CAR_TEMPLATES.length)];
     const isSalvage = i === 3 || Math.random() < 0.25;
-    const cond = isSalvage ? (28 + Math.floor(Math.random() * 25)) : (58 + Math.floor(Math.random() * 28));
+    const cond = isSalvage ? (30 + Math.floor(Math.random() * 25)) : (60 + Math.floor(Math.random() * 25));
     const interior = isSalvage ? (35 + Math.floor(Math.random() * 25)) : (55 + Math.floor(Math.random() * 30));
     const discount = isSalvage ? 0.58 : (0.88 + Math.random() * 0.22);
     const price = Math.round((tpl.baseCost * discount) / 10) * 10;
     offers.push({
-      id: "m_" + Date.now() + "_" + i + "_" + Math.floor(Math.random()*999),
+      id: "m_" + Date.now() + "_" + i + "_" + Math.floor(Math.random() * 999),
       name: tpl.name,
-      origin: isSalvage ? "מכרז ביטוח" : tpl.origin,
+      origin: isSalvage ? "Salvage Auction" : tpl.origin,
       hp: tpl.baseHp,
       condition: cond,
       interior: interior,
@@ -454,6 +678,38 @@ function generateMarketOffers(day) {
     });
   }
   return offers;
+}
+
+function generateVipRequests(day, wsLevel) {
+  const clients = [
+    { name: "Viktor Volkov (Collector)", mult: 1.55, repGain: 6 },
+    { name: "Elena Rostova (Motorsport)", mult: 1.65, repGain: 7 },
+    { name: "Marcus Vance (Tech Mogul)", mult: 1.50, repGain: 5 },
+    { name: "Kenji Takahashi (JDM Purist)", mult: 1.70, repGain: 8 }
+  ];
+  const reqs = [];
+  const maxAllowed = getWorkshopMaxCarLevel();
+  for (let i = 0; i < 3; i++) {
+    const cl = clients[(day + i) % clients.length];
+    const reqUpgLevel = Math.min(maxAllowed, Math.max(1, wsLevel + (i % 2)));
+    const reqHp = 180 + wsLevel * 55 + i * 35;
+    const reqCond = 75 + (i % 2) * 10;
+    const reqInt = 70 + (i % 3) * 10;
+    const reqMap = i === 0 ? "street" : i === 1 ? "track" : "any";
+    reqs.push({
+      id: "vip_" + Date.now() + "_" + i + "_" + Math.floor(Math.random() * 999),
+      clientName: cl.name,
+      minHp: reqHp,
+      minUpgradeLevel: reqUpgLevel,
+      minCondition: reqCond,
+      minInterior: reqInt,
+      requiredMap: reqMap,
+      bonusMult: cl.mult,
+      repGain: cl.repGain,
+      daysLeft: 3 + (i % 3)
+    });
+  }
+  return reqs;
 }
 
 function getEffectiveHp(car) {
@@ -467,10 +723,11 @@ function calcSellValue(car) {
   const effHp = getEffectiveHp(car);
   const baseVal = car.invested * 1.15;
   const hpVal = effHp * 2.1;
+  const upgBonus = car.upgradeLevel * 95;
   const condFactor = 0.55 + (car.condition / 100) * 0.65;
   const intFactor = 0.75 + (car.interior / 100) * 0.45;
   const repFactor = 0.9 + (state.rep / 100) * 0.3;
-  return Math.round((baseVal + hpVal) * condFactor * intFactor * repFactor * map.sellBonus);
+  return Math.round((baseVal + hpVal + upgBonus) * condFactor * intFactor * repFactor * map.sellBonus);
 }
 
 function calcDailyRentRate(car, days) {
@@ -478,12 +735,17 @@ function calcDailyRentRate(car, days) {
   const effHp = getEffectiveHp(car);
   const intProBonus = 1 + (state.staff.interiorPro * 0.06);
   const durationDiscount = days === 3 ? 1.0 : days === 5 ? 0.94 : 0.88;
-  const raw = (car.invested * 0.09 + effHp * 0.22 + car.interior * 0.6 + car.condition * 0.5);
+  const raw = (car.invested * 0.09 + effHp * 0.22 + car.interior * 0.6 + car.condition * 0.5 + car.upgradeLevel * 12);
   return Math.max(45, Math.round(raw * map.rentBonus * intProBonus * durationDiscount));
 }
 
+function getCarUpgradeCost(car) {
+  const discount = Math.max(0.7, 1 - state.staff.mechanic * 0.06);
+  return Math.round((160 + car.upgradeLevel * 115) * discount);
+}
+
 function getDailyFixedExpense() {
-  const baseRent = 60 + (state.garageCapacity - 3) * 25;
+  const baseRent = 60 + (state.garageCapacity - 3) * 25 + (state.workshopLevel - 1) * 35;
   const staffCost = (state.staff.mechanic + state.staff.interiorPro + state.staff.tuner) * 35;
   return baseRent + staffCost;
 }
@@ -496,14 +758,14 @@ function getActiveRentalIncome() {
 
 function getPlayerNetWorth() {
   const fleetVal = state.cars.reduce((s, c) => s + calcSellValue(c), 0);
-  return Math.round(state.cash + fleetVal * 0.85 + state.rep * 15);
+  return Math.round(state.cash + fleetVal * 0.85 + state.rep * 15 + state.workshopLevel * 500);
 }
 
 function getLeagueStandings() {
   const playerEntry = {
     id: "player",
-    name: `⭐ ${state.shopName} (אתה)`,
-    specialty: "שדרוג, דיינו והשכרה",
+    name: `⭐ ${state.shopName} (Lv.${state.workshopLevel})`,
+    specialty: "VIP, Rentals & Tuning",
     netWorth: getPlayerNetWorth(),
     rep: state.rep,
     carsSold: state.soldCount,
@@ -538,22 +800,22 @@ function buyCar(offerId) {
   if (idx === -1) return;
   const offer = state.marketOffers[idx];
   if (state.cars.length >= state.garageCapacity) {
-    showToast("אין מקום פנוי בגאראז'! מכור רכב או הרחב קיבולת.");
+    showToast("Garage full!");
     return;
   }
   if (state.cash < offer.price) {
-    showToast("אין מספיק כסף בקופה לרכישת הרכב.");
+    showToast("Not enough cash!");
     return;
   }
   state.cash -= offer.price;
   const newCar = {
-    id: "car_" + Date.now() + "_" + Math.floor(Math.random()*999),
+    id: "car_" + Date.now() + "_" + Math.floor(Math.random() * 999),
     name: offer.name,
     origin: offer.origin,
     hp: offer.hp,
     condition: offer.condition,
     interior: offer.interior,
-    tuningLevel: 0,
+    upgradeLevel: 0,
     ecuMap: "street",
     invested: offer.price,
     isSalvage: offer.isSalvage,
@@ -563,8 +825,55 @@ function buyCar(offerId) {
   };
   state.cars.push(newCar);
   state.marketOffers.splice(idx, 1);
-  addLog(`נרכש ${newCar.name} (${newCar.origin}) ב-🪙 ${offer.price}.`);
-  showToast(`נרכש ${newCar.name}!`);
+  addLog(`Bought ${newCar.name} for 🪙 ${offer.price}.`);
+  showToast(`Bought ${newCar.name}!`);
+  saveState();
+  render();
+}
+
+function upgradeCarLevel(carId) {
+  const car = state.cars.find(c => c.id === carId);
+  if (!car) return;
+  if (car.rental && car.rental.active) {
+    showToast("Car is currently rented out!");
+    return;
+  }
+  const maxCap = getWorkshopMaxCarLevel();
+  if (car.upgradeLevel >= maxCap) {
+    showToast(`Workshop Lv.${state.workshopLevel} cap reached (Max Car Lv.${maxCap}). Upgrade your Workshop Level!`);
+    return;
+  }
+  const cost = getCarUpgradeCost(car);
+  if (state.cash < cost) {
+    showToast(`Need 🪙 ${cost} to upgrade car!`);
+    return;
+  }
+  state.cash -= cost;
+  car.invested += cost;
+  car.upgradeLevel += 1;
+  const hpGain = 24 + state.staff.tuner * 4;
+  car.hp += hpGain;
+  car.condition = Math.min(100, car.condition + 6);
+  car.interior = Math.min(100, car.interior + 5);
+  addLog(`Upgraded ${car.name} to Level ${car.upgradeLevel}/${maxCap} (+${hpGain} HP) for 🪙 ${cost}.`);
+  showToast(`${car.name} -> Level ${car.upgradeLevel}/${maxCap} (+${hpGain} HP)!`);
+  saveState();
+  render();
+}
+
+function upgradeWorkshopLevel() {
+  if (state.workshopLevel >= 5) return;
+  const nextTier = WORKSHOP_TIERS.find(w => w.level === state.workshopLevel + 1);
+  if (!nextTier) return;
+  if (state.cash < nextTier.upgradeCost) {
+    showToast(`Need 🪙 ${nextTier.upgradeCost}!`);
+    return;
+  }
+  state.cash -= nextTier.upgradeCost;
+  state.workshopLevel += 1;
+  state.rep = Math.min(100, state.rep + 5);
+  addLog(`Workshop upgraded to Level ${state.workshopLevel}! Max car upgrade level is now ${nextTier.maxCarLevel}.`);
+  showToast(`Workshop Level ${state.workshopLevel} Unlocked!`);
   saveState();
   render();
 }
@@ -572,25 +881,14 @@ function buyCar(offerId) {
 function inspectCar(carId) {
   const car = state.cars.find(c => c.id === carId);
   if (!car || car.inspected) return;
-  const cost = 50;
-  if (state.cash < cost) {
-    showToast("נדרשים 🪙 50 לבדיקת שלדה ומנוע.");
-    return;
-  }
-  state.cash -= cost;
+  if (state.cash < 50) { showToast("Need 🪙 50!"); return; }
+  state.cash -= 50;
   car.inspected = true;
-  const surprise = Math.random();
-  if (surprise < 0.35) {
+  if (Math.random() < 0.4) {
     car.hp += 25;
-    addLog(`בדיקת ${car.name} חשפה חלקי ביצועים נסתרים (+25 כ"ס)!`);
-    showToast("הפתעה טובה! נמצא שיפור מנוע קודם (+25 כ\"ס)!");
-  } else if (surprise < 0.7) {
-    car.condition = Math.max(15, car.condition - 10);
-    addLog(`בדיקת ${car.name} מצאה נזילת שמן שדורשת תיקון (-10% מצב).`);
-    showToast("נמצאה תקלה נסתרת במנוע (-10% מצב).");
+    showToast("Hidden performance parts found (+25 HP)!");
   } else {
-    addLog(`בדיקת ${car.name} הושלמה: השלדה נקייה.`);
-    showToast("הבדיקה הושלמה – השלדה תקינה.");
+    showToast("Inspection complete!");
   }
   saveState();
   render();
@@ -598,120 +896,48 @@ function inspectCar(carId) {
 
 function repairCar(carId) {
   const car = state.cars.find(c => c.id === carId);
-  if (!car) return;
-  if (car.rental && car.rental.active) {
-    showToast("הרכב כרגע בהשכרה! המתן שיחזור לגאראז'.");
-    return;
-  }
-  if (car.condition >= 100) {
-    showToast("הרכב כבר במצב מכני 100%!");
-    return;
-  }
-  const discount = Math.max(0.65, 1 - state.staff.mechanic * 0.08);
-  const cost = Math.round(110 * discount);
-  if (state.cash < cost) {
-    showToast(`אין מספיק כסף (נדרש 🪙 ${cost}).`);
-    return;
-  }
+  if (!car || (car.rental && car.rental.active) || car.condition >= 100) return;
+  const cost = Math.round(110 * Math.max(0.65, 1 - state.staff.mechanic * 0.08));
+  if (state.cash < cost) { showToast(`Need 🪙 ${cost}`); return; }
   state.cash -= cost;
   car.invested += cost;
   car.condition = Math.min(100, car.condition + 25);
-  addLog(`בוצע שיפוץ מכני ל-${car.name} (מצב עלה ל-${car.condition}%).`);
-  showToast(`מצב מכני שופר ל-${car.condition}%!`);
+  showToast(`Condition -> ${car.condition}%`);
   saveState();
   render();
 }
 
 function upgradeInterior(carId) {
   const car = state.cars.find(c => c.id === carId);
-  if (!car) return;
-  if (car.rental && car.rental.active) {
-    showToast("הרכב מושכר כעת.");
-    return;
-  }
-  if (car.interior >= 100) {
-    showToast("תא הנוסעים כבר מושלם (100%)!");
-    return;
-  }
-  let cost = 130;
-  let usedStock = false;
-  if (state.partsStock.interior > 0) {
-    state.partsStock.interior -= 1;
-    cost = 40;
-    usedStock = true;
-  }
-  if (state.cash < cost) {
-    if (usedStock) state.partsStock.interior += 1;
-    showToast(`נדרש 🪙 ${cost} לשדרוג תא הנוסעים.`);
-    return;
-  }
+  if (!car || (car.rental && car.rental.active) || car.interior >= 100) return;
+  let cost = state.partsStock.interior > 0 ? 40 : 130;
+  if (state.cash < cost) { showToast(`Need 🪙 ${cost}`); return; }
+  if (state.partsStock.interior > 0) state.partsStock.interior -= 1;
   state.cash -= cost;
-  car.invested += (usedStock ? 130 : cost);
+  car.invested += cost;
   car.interior = Math.min(100, car.interior + 25);
-  addLog(`תא הנוסעים של ${car.name} שודרג ל-${car.interior}%${usedStock ? " (מהמחסן)" : ""}.`);
-  showToast(`עיצוב הפנים עלה ל-${car.interior}%!`);
-  saveState();
-  render();
-}
-
-function upgradeEngine(carId) {
-  const car = state.cars.find(c => c.id === carId);
-  if (!car) return;
-  if (car.rental && car.rental.active) {
-    showToast("הרכב מושכר כעת.");
-    return;
-  }
-  let cost = 180 + car.tuningLevel * 60;
-  let usedStock = false;
-  if (state.partsStock.turbo > 0) {
-    state.partsStock.turbo -= 1;
-    cost = 60;
-    usedStock = true;
-  }
-  if (state.cash < cost) {
-    if (usedStock) state.partsStock.turbo += 1;
-    showToast(`נדרש 🪙 ${cost} לשדרוג מנוע.`);
-    return;
-  }
-  state.cash -= cost;
-  car.invested += (usedStock ? 180 : cost);
-  car.tuningLevel += 1;
-  const hpGain = 22 + state.staff.tuner * 4;
-  car.hp += hpGain;
-  addLog(`שדרוג מנוע שלב ${car.tuningLevel} ל-${car.name} (+${hpGain} כ"ס)!`);
-  showToast(`+${hpGain} כ"ס נוספו ל-${car.name}!`);
+  showToast(`Interior -> ${car.interior}%`);
   saveState();
   render();
 }
 
 function rentOutCar(carId, days) {
   const car = state.cars.find(c => c.id === carId);
-  if (!car) return;
-  if (car.rental && car.rental.active) {
-    showToast("הרכב כבר מושכר!");
-    return;
-  }
-  if (!car.inspected) {
-    showToast("חובה לבצע בדיקה לפני השכרת רכב מכרז.");
-    return;
-  }
-  if (car.condition < 50) {
-    showToast("מצב מכני נמוך מדי להשכרה! תקן את הרכב לפחות ל-50%.");
-    return;
-  }
+  if (!car || (car.rental && car.rental.active)) return;
+  if (!car.inspected) { showToast("Inspect salvage car first!"); return; }
+  if (car.condition < 50) { showToast("Repair condition to at least 50% first!"); return; }
   const dailyRate = calcDailyRentRate(car, days);
-  const renters = ["נהג VIP עסקי", "תייר חובב נהיגה", "שליח אקספרס פרימיום", "מפיק צילומי רכב", "לקוח קבוע"];
-  const renterName = renters[Math.floor(Math.random() * renters.length)];
+  const renters = ["VIP Executive", "Motorsport Tourist", "Film Production", "Premium Client"];
   car.rental = {
     active: true,
     daysLeft: days,
     totalDays: days,
     dailyRate: dailyRate,
     earnedSoFar: 0,
-    renterName: renterName
+    renterName: renters[Math.floor(Math.random() * renters.length)]
   };
-  addLog(`הושכר ${car.name} ל-${days} ימים (${renterName}) תמורת 🪙 ${dailyRate} ליום.`);
-  showToast(`הרכב הושכר ל-${days} ימים (🪙 ${dailyRate}/יום)!`);
+  addLog(`Rented ${car.name} for ${days} days at 🪙 ${dailyRate}/day.`);
+  showToast(`Rented for ${days} days (🪙 ${dailyRate}/day)!`);
   saveState();
   render();
 }
@@ -720,27 +946,47 @@ function sellCar(carId) {
   const idx = state.cars.findIndex(c => c.id === carId);
   if (idx === -1) return;
   const car = state.cars[idx];
-  if (car.rental && car.rental.active) {
-    showToast("אי אפשר למכור רכב בזמן שהוא בהשכרה! המתן שיחזור לגאראז'.");
-    return;
-  }
-  if (!car.inspected) {
-    showToast("בצע בדיקה לפני מכירת רכב מכרז.");
-    return;
-  }
+  if (car.rental && car.rental.active) { showToast("Car is rented out!"); return; }
+  if (!car.inspected) { showToast("Inspect first!"); return; }
   const salePrice = calcSellValue(car);
-  const netGain = salePrice - car.invested;
   state.cash += salePrice;
-  state.totalProfit += netGain;
+  state.totalProfit += (salePrice - car.invested);
   state.soldCount += 1;
-  if (car.condition >= 75) {
-    state.rep = Math.min(100, state.rep + 2);
-  } else if (car.condition < 45) {
-    state.rep = Math.max(0, state.rep - 3);
-  }
+  if (car.condition >= 75) state.rep = Math.min(100, state.rep + 2);
   state.cars.splice(idx, 1);
-  addLog(`נמכר ${car.name} ב-🪙 ${salePrice} (רווח נטו: ${netGain >= 0 ? "+" : ""}${netGain}, סה"כ שכירות שנצברה: 🪙 ${car.totalRentalEarned}).`);
-  showToast(`נמכר ב-🪙 ${salePrice}!`);
+  addLog(`Sold ${car.name} (Lv.${car.upgradeLevel}) for 🪙 ${salePrice}.`);
+  showToast(`Sold for 🪙 ${salePrice}!`);
+  saveState();
+  render();
+}
+
+function carMatchesVip(car, vip) {
+  if (!car || (car.rental && car.rental.active) || !car.inspected) return false;
+  if (getEffectiveHp(car) < vip.minHp) return false;
+  if (car.upgradeLevel < vip.minUpgradeLevel) return false;
+  if (car.condition < vip.minCondition) return false;
+  if (car.interior < vip.minInterior) return false;
+  if (vip.requiredMap !== "any" && car.ecuMap !== vip.requiredMap) return false;
+  return true;
+}
+
+function fulfillVip(vipId, carId) {
+  const vIdx = state.vipRequests.findIndex(v => v.id === vipId);
+  const cIdx = state.cars.findIndex(c => c.id === carId);
+  if (vIdx === -1 || cIdx === -1) return;
+  const vip = state.vipRequests[vIdx];
+  const car = state.cars[cIdx];
+  if (!carMatchesVip(car, vip)) return;
+
+  const payout = Math.round(calcSellValue(car) * vip.bonusMult);
+  state.cash += payout;
+  state.totalProfit += (payout - car.invested);
+  state.soldCount += 1;
+  state.rep = Math.min(100, state.rep + vip.repGain);
+  state.cars.splice(cIdx, 1);
+  state.vipRequests.splice(vIdx, 1);
+  addLog(`VIP Order completed for ${vip.clientName}! Delivered ${car.name} for 🪙 ${payout} (+${vip.repGain} Rep).`);
+  showToast(`VIP Payout: 🪙 ${payout} (+${vip.repGain} Rep)!`);
   saveState();
   render();
 }
@@ -750,12 +996,8 @@ function nextDay() {
   state.quickJobsLeft = 2;
   state.triviaUsedToday = false;
 
-  const weathers = ["☀️ שמשי ויבש", "⛅ מעונן חלקית", "🌧️ גשום (ביקוש להנעה כפולה)", "🔥 חם ויבש (עומס על מנועים)"];
-  state.weather = weathers[Math.floor(Math.random() * weathers.length)];
-
-  // 1. Process active rentals & auto-return to garage when time ends
   let rentalIncomeToday = 0;
-  let returnedNames = [];
+  let returnedCount = 0;
   state.cars.forEach(car => {
     if (car.rental && car.rental.active) {
       rentalIncomeToday += car.rental.dailyRate;
@@ -764,90 +1006,73 @@ function nextDay() {
       car.rental.daysLeft -= 1;
 
       const map = ECU_MAPS[car.ecuMap] || ECU_MAPS.street;
-      const wear = Math.max(2, Math.round(4 * map.wearMult));
-      car.condition = Math.max(20, car.condition - wear);
+      car.condition = Math.max(20, car.condition - Math.max(2, Math.round(4 * map.wearMult)));
       car.interior = Math.max(25, car.interior - 2);
 
       if (car.rental.daysLeft <= 0) {
-        const earned = car.rental.earnedSoFar;
-        car.rental = null; // Returned to garage!
-        returnedNames.push(`${car.name} (הכניס 🪙 ${earned})`);
+        car.rental = null;
+        returnedCount += 1;
       }
     }
   });
 
-  // 2. Fixed daily expenses
   const expenses = getDailyFixedExpense();
   state.cash += rentalIncomeToday - expenses;
   state.totalProfit += rentalIncomeToday - expenses;
 
-  if (rentalIncomeToday > 0) {
-    addLog(`הכנסות מהשכרת רכבים היום: +🪙 ${rentalIncomeToday}.`);
-  }
-  if (returnedNames.length > 0) {
-    addLog(`הסתיימה תקופת השכרה והרכבים חזרו לגאראז': ${returnedNames.join(", ")}.`);
+  // Tick VIP requests
+  state.vipRequests.forEach(v => { v.daysLeft -= 1; });
+  state.vipRequests = state.vipRequests.filter(v => v.daysLeft > 0);
+  if (state.vipRequests.length < 3) {
+    const fresh = generateVipRequests(state.day, state.workshopLevel);
+    while (state.vipRequests.length < 3 && fresh.length > 0) {
+      state.vipRequests.push(fresh.pop());
+    }
   }
 
-  // 3. Advance rival shops in the league
+  // Advance rivals
   state.rivals.forEach(rival => {
-    const dailyGrowth = Math.round((95 + Math.random() * 145) * rival.aggression);
-    rival.netWorth += dailyGrowth;
+    rival.netWorth += Math.round((95 + Math.random() * 145) * rival.aggression);
     if (Math.random() < 0.32) {
       rival.carsSold += 1;
       rival.rep = Math.min(99, rival.rep + 1);
     }
   });
 
-  // 4. Refresh market offers & fluctuate part prices
   state.marketOffers = generateMarketOffers(state.day);
   state.partPrices = {
     turbo: 190 + Math.floor(Math.random() * 110),
-    interior: 140 + Math.floor(Math.random() * 80),
-    brakes: 110 + Math.floor(Math.random() * 70)
+    interior: 140 + Math.floor(Math.random() * 80)
   };
 
-  addLog(`הוצאות תפעול יומיות: -🪙 ${expenses}. השוק והחנויות המתחרות התעדכנו.`);
-  if (returnedNames.length > 0) {
-    showToast(`יום ${state.day}: רכב חזר מהשכרה לגאראז'!`);
-  } else {
-    showToast(`יום ${state.day} התחיל!`);
-  }
+  addLog(`Day ${state.day}: Rent +🪙 ${rentalIncomeToday}, Expenses -🪙 ${expenses}${returnedCount ? `, ${returnedCount} car(s) returned from rent` : ""}.`);
+  showToast(returnedCount > 0 ? `Day ${state.day}: ${returnedCount} rented car(s) returned to garage!` : `Day ${state.day}`);
   saveState();
   render();
 }
 
 function quickRepairJob() {
-  if (state.quickJobsLeft <= 0) {
-    showToast("ניצלת את כל התיקונים המהירים להיום.");
-    return;
-  }
+  if (state.quickJobsLeft <= 0) return;
   state.quickJobsLeft -= 1;
   const reward = 140 + state.staff.mechanic * 25;
   state.cash += reward;
   state.totalProfit += reward;
-  addLog(`בוצע תיקון מהיר ללקוח חוץ (+🪙 ${reward}).`);
-  showToast(`+🪙 ${reward} נכנסו לקופה!`);
+  showToast(`+🪙 ${reward}`);
   saveState();
   render();
 }
 
 function openTrivia() {
-  if (state.triviaUsedToday) {
-    showToast("כבר ענית על טריוויה היום! נסה שוב מחר.");
-    return;
-  }
-  const item = TRIVIA_BANK[Math.floor(Math.random() * TRIVIA_BANK.length)];
-  const ans = prompt(`${item.q}\n1. ${item.a[0]}\n2. ${item.a[1]}\n3. ${item.a[2]}\n(הקלד 1, 2 או 3)`);
+  if (state.triviaUsedToday) { showToast("Already used today!"); return; }
+  const ans = prompt("What does an Intercooler cool?\n1. Compressed intake air\n2. Brake fluid\n3. Windshield washer fluid");
   if (!ans) return;
   state.triviaUsedToday = true;
-  if (Number(ans.trim()) - 1 === item.c) {
+  if (ans.trim() === "1") {
     state.cash += 150;
     state.totalProfit += 150;
-    addLog("תשובה נכונה בטריוויית רכב! (+🪙 150)");
-    showToast("נכון מאוד! זכית ב-🪙 150!");
+    showToast("+🪙 150!");
   } else {
-    addLog("טעות בטריוויית הרכב היומית.");
-    showToast("לא מדויק – נסה שוב מחר!");
+    showToast("Wrong answer!");
   }
   saveState();
   render();
@@ -855,30 +1080,20 @@ function openTrivia() {
 
 function challengeRival(rivalId) {
   const rival = state.rivals.find(r => r.id === rivalId);
-  if (!rival) return;
-  const availableCars = state.cars.filter(c => !(c.rental && c.rental.active));
-  if (availableCars.length === 0) {
-    showToast("אין לך רכב פנוי בגאראז' לדו-קרב (רכבים מושכרים לא זמינים).");
-    return;
-  }
-  const bestCar = availableCars.reduce((best, c) => getEffectiveHp(c) > getEffectiveHp(best) ? c : best, availableCars[0]);
-  const playerScore = getEffectiveHp(bestCar) + bestCar.condition * 1.2 + state.rep * 1.5;
-  const rivalScore = 180 + rival.rep * 3.2 + Math.random() * 90;
-
-  if (playerScore >= rivalScore) {
-    const prize = 280;
-    state.cash += prize;
-    state.totalProfit += prize;
+  const avail = state.cars.filter(c => !(c.rental && c.rental.active));
+  if (!rival || avail.length === 0) { showToast("No available car in garage!"); return; }
+  const best = avail.reduce((b, c) => getEffectiveHp(c) > getEffectiveHp(b) ? c : b, avail[0]);
+  const pScore = getEffectiveHp(best) + best.upgradeLevel * 30 + state.rep * 1.5;
+  const rScore = 180 + rival.rep * 3.2 + Math.random() * 90;
+  if (pScore >= rScore) {
+    state.cash += 280;
+    state.totalProfit += 280;
     state.rep = Math.min(100, state.rep + 3);
     rival.netWorth = Math.max(500, rival.netWorth - 180);
-    addLog(`ניצחון בדו-קרב מול "${rival.name}" עם ${bestCar.name} (+🪙 ${prize}, +3 מוניטין)!`);
-    showToast(`ניצחת את ${rival.name}! +🪙 ${prize}`);
+    showToast(`Beat ${rival.name}! +🪙 280`);
   } else {
-    const loss = 120;
-    state.cash = Math.max(0, state.cash - loss);
-    state.rep = Math.max(0, state.rep - 1);
-    addLog(`הפסד צמוד מול "${rival.name}" (-🪙 ${loss}). שפר מנוע בדיינו ונסה שוב!`);
-    showToast(`הפסדת ל-${rival.name}. שפר עוד את הרכב!`);
+    state.cash = Math.max(0, state.cash - 120);
+    showToast(`Lost to ${rival.name} (-🪙 120)`);
   }
   saveState();
   render();
@@ -886,69 +1101,45 @@ function challengeRival(rivalId) {
 
 function setEcuMap(carId, mapKey) {
   const car = state.cars.find(c => c.id === carId);
-  if (!car || !ECU_MAPS[mapKey]) return;
-  if (car.rental && car.rental.active) {
-    showToast("אי אפשר לשנות מפת ECU בזמן שהרכב בהשכרה.");
-    return;
-  }
+  if (!car || (car.rental && car.rental.active)) return;
   car.ecuMap = mapKey;
-  addLog(`מפת הניהול של ${car.name} הוגדרה ל-"${ECU_MAPS[mapKey].name}".`);
-  showToast(`הוחלה ${ECU_MAPS[mapKey].name}`);
   saveState();
   render();
 }
 
-function buyPart(partKey) {
-  const price = state.partPrices[partKey];
-  if (state.cash < price) {
-    showToast("אין מספיק כסף לקניית החלק למחסן.");
-    return;
-  }
+function buyPart(key) {
+  const price = state.partPrices[key];
+  if (state.cash < price) { showToast("Not enough cash!"); return; }
   state.cash -= price;
-  state.partsStock[partKey] += 1;
-  addLog(`נרכש חלק למחסן (${partKey}) ב-🪙 ${price}.`);
-  showToast("החלק נוסף למחסן הסדנה!");
+  state.partsStock[key] += 1;
   saveState();
   render();
 }
 
 function hireOrTrainStaff(role) {
-  const level = state.staff[role];
-  if (level >= 5) {
-    showToast("העובד כבר ברמה המקסימלית (5)!");
-    return;
-  }
-  const cost = 350 + level * 250;
-  if (state.cash < cost) {
-    showToast(`נדרש 🪙 ${cost} להכשרת העובד.`);
-    return;
-  }
+  const lvl = state.staff[role];
+  if (lvl >= 5) return;
+  const cost = 350 + lvl * 250;
+  if (state.cash < cost) { showToast(`Need 🪙 ${cost}`); return; }
   state.cash -= cost;
   state.staff[role] += 1;
-  addLog(`שודרגה רמת צוות (${role}) לרמה ${state.staff[role]}.`);
-  showToast(`רמת הצוות עלתה לרמה ${state.staff[role]}!`);
   saveState();
   render();
 }
 
 function expandGarage() {
   const cost = 600 + (state.garageCapacity - 3) * 450;
-  if (state.cash < cost) {
-    showToast(`נדרש 🪙 ${cost} להרחבת הגאראז'.`);
-    return;
-  }
+  if (state.cash < cost) { showToast(`Need 🪙 ${cost}`); return; }
   state.cash -= cost;
   state.garageCapacity += 1;
-  addLog(`הגאראז' הורחב ל-${state.garageCapacity} מקומות!`);
-  showToast(`הגאראז' הורחב ל-${state.garageCapacity} מקומות!`);
   saveState();
   render();
 }
 
 function renameShop() {
-  const name = prompt("הכנס שם חדש לחנות/סדנה שלך:", state.shopName);
+  const name = prompt("Shop Name:", state.shopName);
   if (name && name.trim()) {
-    state.shopName = name.trim().slice(0, 28);
+    state.shopName = name.trim().slice(0, 26);
     saveState();
     render();
   }
@@ -957,51 +1148,70 @@ function renameShop() {
 function exportSave() {
   const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
   navigator.clipboard?.writeText(code).catch(() => {});
-  prompt("העתק ושמור את קוד הגיבוי של השמירה שלך:", code);
+  prompt("Backup Code:", code);
 }
 
 function importSave() {
-  const code = prompt("הדבק כאן קוד גיבוי לשחזור:");
+  const code = prompt("Paste Backup Code:");
   if (!code) return;
   try {
-    const json = decodeURIComponent(escape(atob(code.trim())));
-    const parsed = JSON.parse(json);
+    const parsed = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
     localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
     state = loadState();
-    showToast("השמירה שוחזרה בהצלחה!");
     render();
-  } catch (e) {
-    showToast("קוד גיבוי לא תקין.");
-  }
+  } catch (e) { showToast("Invalid code"); }
 }
 
 function resetGame() {
-  if (!confirm("לאפס את כל ההתקדמות ולהתחיל מחדש?")) return;
+  if (!confirm("Reset all progress?")) return;
   localStorage.removeItem(STORAGE_KEY);
   state = loadState();
-  showToast("המשחק אופס.");
   render();
 }
 
 function render() {
+  document.documentElement.dir = state.lang === "he" ? "rtl" : "ltr";
+  document.documentElement.lang = state.lang;
+  document.getElementById("langSelect").value = state.lang;
+
   const standings = getLeagueStandings();
   const playerRank = standings.findIndex(s => s.isPlayer) + 1;
   const rentedCount = state.cars.filter(c => c.rental && c.rental.active).length;
   const inGarageCount = state.cars.length - rentedCount;
-  const dailyExp = getDailyFixedExpense();
-  const dailyRent = getActiveRentalIncome();
+  const maxCarCap = getWorkshopMaxCarLevel();
 
-  document.getElementById("rankBadge").textContent = `מקום #${playerRank} מתוך ${standings.length} בליגת החנויות`;
-  document.getElementById("repBadge").textContent = `מוניטין ${state.rep}/100`;
-  document.getElementById("weatherBadge").textContent = state.weather;
+  document.getElementById("verBadge").textContent = t("ver");
+  document.getElementById("wsLevelBadge").textContent = `${t("wsLevel")} ${state.workshopLevel}/5`;
+  document.getElementById("rankBadge").textContent = t("rankFmt").replace("{r}", playerRank).replace("{t}", standings.length);
+  document.getElementById("repBadge").textContent = t("repFmt").replace("{rep}", state.rep);
+  document.getElementById("gameTitle").textContent = t("title");
+  document.getElementById("gameSub").textContent = t("sub");
+
+  document.getElementById("lblCash").textContent = t("cash");
+  document.getElementById("lblDay").textContent = t("dayExpRent");
+  document.getElementById("lblCounts").textContent = t("counts");
+  document.getElementById("lblCap").textContent = t("cap");
+
   document.getElementById("statCash").textContent = `🪙 ${state.cash.toLocaleString()}`;
-  document.getElementById("statDay").textContent = `יום ${state.day} • ${dailyExp}- / ${dailyRent}+`;
+  document.getElementById("statDay").textContent = `${state.day} • ${getDailyFixedExpense()}- / ${getActiveRentalIncome()}+`;
   document.getElementById("statCounts").textContent = `${state.soldCount} / ${inGarageCount} / ${rentedCount}`;
-  document.getElementById("statProfit").textContent = `🪙 ${state.totalProfit >= 0 ? "+" : ""}${state.totalProfit.toLocaleString()} / ${state.garageCapacity} מק'`;
-  document.getElementById("btnQuickJob").textContent = `🔧 תיקון מהיר (${state.quickJobsLeft}/2)`;
+  document.getElementById("statCap").textContent = `${t("maxCarUpg")} ${maxCarCap} • ${state.cars.length}/${state.garageCapacity}`;
+
+  document.getElementById("btnNextDay").textContent = t("nextDay");
+  document.getElementById("btnQuickJob").textContent = `${t("quickJob")} (${state.quickJobsLeft}/2)`;
   document.getElementById("btnQuickJob").disabled = state.quickJobsLeft <= 0;
+  document.getElementById("btnTrivia").textContent = t("trivia");
+
+  document.getElementById("tab-garage").textContent = t("tGarage");
+  document.getElementById("tab-vip").textContent = `${t("tVip")} (${state.vipRequests.length})`;
+  document.getElementById("tab-market").textContent = t("tMarket");
+  document.getElementById("tab-rivals").textContent = t("tRivals");
+  document.getElementById("tab-dyno").textContent = t("tDyno");
+  document.getElementById("tab-staff").textContent = t("tStaff");
+  document.getElementById("tab-log").textContent = t("tLog");
 
   renderGarage();
+  renderVip();
   renderMarket();
   renderRivals(standings);
   renderDyno();
@@ -1011,83 +1221,92 @@ function render() {
 
 function renderGarage() {
   const el = document.getElementById("view-garage");
+  const maxCarCap = getWorkshopMaxCarLevel();
   if (state.cars.length === 0) {
-    el.innerHTML = `<div class="panel"><p class="subtitle">אין כרגע רכבים בגאראז' או בהשכרה. עבור ללשונית <b>"שוק, יבוא ומכרזים"</b> כדי לקנות את הרכב הראשון שלך!</p></div>`;
+    el.innerHTML = `<div class="panel"><p class="subtitle">${t("emptyGarage")}</p></div>`;
     return;
   }
 
-  let html = `<div class="panel"><h2><span>🏠 צי הרכבים (${state.cars.length}/${state.garageCapacity})</span><button class="btn btn-sm" onclick="renameShop()">✏️ שם חנות: ${state.shopName}</button></h2>`;
-
+  let html = `<div class="panel"><h2><span>${t("tGarage")} (${state.cars.length}/${state.garageCapacity})</span><button class="btn btn-sm" onclick="renameShop()">✏️ ${state.shopName}</button></h2>`;
   state.cars.forEach(car => {
     const isRented = car.rental && car.rental.active;
     const effHp = getEffectiveHp(car);
     const sellPrice = calcSellValue(car);
-    const rent3 = calcDailyRentRate(car, 3);
-    const rent5 = calcDailyRentRate(car, 5);
-    const rent7 = calcDailyRentRate(car, 7);
-    const mapObj = ECU_MAPS[car.ecuMap] || ECU_MAPS.street;
+    const upgCost = getCarUpgradeCost(car);
+    const atCap = car.upgradeLevel >= maxCarCap;
 
     html += `<div class="car-card">
       <div class="car-header">
         <div>
-          <div class="car-title">${car.name} ${isRented ? '<span class="badge cyan">בהשכרה פעילה</span>' : '<span class="badge green">בגאראז\'</span>'}</div>
-          <div class="car-meta">מקור: ${car.origin} • הושקע: 🪙 ${car.invested} • הכנסת שכירות מצטברת: 🪙 ${car.totalRentalEarned}</div>
+          <div class="car-title">${car.name} ${isRented ? `<span class="badge cyan">${t("rented")}</span>` : `<span class="badge green">${t("inGarage")}</span>`}</div>
+          <div class="car-meta">${car.origin} • Invested: 🪙 ${car.invested} • Rent Earned: 🪙 ${car.totalRentalEarned}</div>
         </div>
         <div style="text-align:end;">
-          <div style="font-weight:800; color:#fbbf24;">שווי מכירה: 🪙 ${sellPrice}</div>
-          <div class="car-meta">${mapObj.name}</div>
+          <div style="font-weight:800; color:#fbbf24;">🪙 ${sellPrice}</div>
+          <div class="badge purple">Lv.${car.upgradeLevel} / ${maxCarCap}</div>
         </div>
       </div>
-
       <div class="specs-row">
-        <span class="spec-pill">⚡ ${effHp} כ"ס (שלב ${car.tuningLevel})</span>
-        <span class="spec-pill">🔧 מצב מכני: ${car.condition}%</span>
-        <span class="spec-pill">💺 פנים: ${car.interior}%</span>
+        <span class="spec-pill">⚡ ${effHp} HP</span>
+        <span class="spec-pill">🔧 ${car.condition}%</span>
+        <span class="spec-pill">💺 ${car.interior}%</span>
+        <span class="spec-pill">🎛️ ${ECU_MAPS[car.ecuMap].name}</span>
       </div>`;
 
     if (isRented) {
       html += `<div class="rental-box">
-        🔑 <b>מושכר כעת ל-${car.rental.renterName}</b><br>
-        נותרו <b>${car.rental.daysLeft} ימים</b> (מתוך ${car.rental.totalDays}) • הכנסה יומית: <b>🪙 ${car.rental.dailyRate}</b> • נצבר בחוזה: <b>🪙 ${car.rental.earnedSoFar}</b><br>
-        <span style="color:var(--muted);">בסיום הימים הרכב יחזור אוטומטית לגאראז'.</span>
+        🔑 <b>${car.rental.renterName}</b> • <b>${car.rental.daysLeft}/${car.rental.totalDays} ${t("days")}</b> • <b>🪙 ${car.rental.dailyRate}${t("perDay")}</b>
       </div>`;
     } else {
       html += `<div class="actions-grid">
-        ${!car.inspected ? `<button class="btn btn-amber btn-sm" onclick="inspectCar('${car.id}')">🔍 בדיקת מכרז (🪙 50)</button>` : `<button class="btn btn-sm" onclick="repairCar('${car.id}')">🔧 שיפוץ מכני (+25%)</button>`}
-        <button class="btn btn-sm" onclick="upgradeInterior('${car.id}')">💺 שדרוג פנים (+25%)</button>
-        <button class="btn btn-blue btn-sm" onclick="upgradeEngine('${car.id}')">⚡ שדרוג מנוע</button>
-        <button class="btn btn-green btn-sm" onclick="sellCar('${car.id}')">💰 מכור ב-🪙 ${sellPrice}</button>
+        ${atCap
+          ? `<button class="btn btn-sm" disabled>${t("capReachedBtn")} (${maxCarCap})</button>`
+          : `<button class="btn btn-blue btn-sm" onclick="upgradeCarLevel('${car.id}')">${t("upgradeCarBtn")} (🪙 ${upgCost})</button>`}
+        ${!car.inspected
+          ? `<button class="btn btn-amber btn-sm" onclick="inspectCar('${car.id}')">🔍 Inspect (🪙 50)</button>`
+          : `<button class="btn btn-sm" onclick="repairCar('${car.id}')">🔧 Repair (+25%)</button>`}
+        <button class="btn btn-sm" onclick="upgradeInterior('${car.id}')">💺 Interior (+25%)</button>
+        <button class="btn btn-green btn-sm" onclick="sellCar('${car.id}')">${t("sellBtn")} (🪙 ${sellPrice})</button>
       </div>
       <div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">
-        <div class="car-meta" style="margin-bottom:5px;">🔑 <b>השכר רכב לתקופה קצובה</b> (חוזר אוטומטית לגאראז' בסיום):</div>
+        <div class="car-meta" style="margin-bottom:5px;">${t("rentTitle")}</div>
         <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;">
-          <button class="btn btn-cyan btn-sm" onclick="rentOutCar('${car.id}', 3)">3 ימים (🪙 ${rent3}/יום)</button>
-          <button class="btn btn-cyan btn-sm" onclick="rentOutCar('${car.id}', 5)">5 ימים (🪙 ${rent5}/יום)</button>
-          <button class="btn btn-cyan btn-sm" onclick="rentOutCar('${car.id}', 7)">7 ימים (🪙 ${rent7}/יום)</button>
+          <button class="btn btn-cyan btn-sm" onclick="rentOutCar('${car.id}', 3)">3 ${t("days")} (🪙 ${calcDailyRentRate(car,3)})</button>
+          <button class="btn btn-cyan btn-sm" onclick="rentOutCar('${car.id}', 5)">5 ${t("days")} (🪙 ${calcDailyRentRate(car,5)})</button>
+          <button class="btn btn-cyan btn-sm" onclick="rentOutCar('${car.id}', 7)">7 ${t("days")} (🪙 ${calcDailyRentRate(car,7)})</button>
         </div>
       </div>`;
     }
-
     html += `</div>`;
   });
-
   html += `</div>`;
   el.innerHTML = html;
 }
 
-function renderMarket() {
-  const el = document.getElementById("view-market");
-  let html = `<div class="panel"><h2><span>🛒 שוק רכבים, יבוא ומכרזי ביטוח</span><span class="badge blue">מתחדש מדי יום</span></h2>
-  <p class="subtitle">רכבי מכרז זולים משמעותית אך דורשים בדיקה ושיפוץ לפני מכירה או השכרה.</p>`;
+function renderVip() {
+  const el = document.getElementById("view-vip");
+  let html = `<div class="panel"><h2><span>${t("vipHeader")}</span><span class="badge amber">Bonus x1.5 - x1.7</span></h2>
+  <p class="subtitle">${t("vipSub")}</p>`;
 
-  state.marketOffers.forEach(o => {
-    html += `<div class="car-card">
+  state.vipRequests.forEach(vip => {
+    const matchingCar = state.cars.find(c => carMatchesVip(c, vip));
+    const payout = matchingCar ? Math.round(calcSellValue(matchingCar) * vip.bonusMult) : null;
+    html += `<div class="vip-card">
       <div class="car-header">
         <div>
-          <div class="car-title">${o.name} ${o.isSalvage ? '<span class="badge amber">מכרז ביטוח</span>' : '<span class="badge blue">' + o.origin + '</span>'}</div>
-          <div class="car-meta">הספק בסיס: ${o.hp} כ"ס • מצב משוער: ${o.condition}% • פנים: ${o.interior}%</div>
+          <div class="car-title">👑 ${vip.clientName}</div>
+          <div class="car-meta">Expires in ${vip.daysLeft} ${t("days")} • Bonus: x${vip.bonusMult} + ⭐${vip.repGain} Rep</div>
         </div>
-        <button class="btn btn-amber btn-sm" onclick="buyCar('${o.id}')">קנה ב-🪙 ${o.price}</button>
+        ${matchingCar
+          ? `<button class="btn btn-amber btn-sm" onclick="fulfillVip('${vip.id}', '${matchingCar.id}')">${t("deliverVip")} (${matchingCar.name} • 🪙 ${payout})</button>`
+          : `<span class="badge red">${t("noMatchingCar")}</span>`}
+      </div>
+      <div class="specs-row">
+        <span class="spec-pill">⬆️ Min Car Lv.${vip.minUpgradeLevel}</span>
+        <span class="spec-pill">⚡ Min ${vip.minHp} HP</span>
+        <span class="spec-pill">🔧 Cond ≥ ${vip.minCondition}%</span>
+        <span class="spec-pill">💺 Int ≥ ${vip.minInterior}%</span>
+        <span class="spec-pill">🎛️ ECU: ${vip.requiredMap === "any" ? "Any" : ECU_MAPS[vip.requiredMap].name}</span>
       </div>
     </div>`;
   });
@@ -1096,38 +1315,40 @@ function renderMarket() {
   el.innerHTML = html;
 }
 
+function renderMarket() {
+  const el = document.getElementById("view-market");
+  let html = `<div class="panel"><h2><span>${t("tMarket")}</span></h2>`;
+  state.marketOffers.forEach(o => {
+    html += `<div class="car-card">
+      <div class="car-header">
+        <div>
+          <div class="car-title">${o.name} ${o.isSalvage ? '<span class="badge amber">Salvage</span>' : `<span class="badge blue">${o.origin}</span>`}</div>
+          <div class="car-meta">${o.hp} HP • Cond: ${o.condition}% • Int: ${o.interior}%</div>
+        </div>
+        <button class="btn btn-amber btn-sm" onclick="buyCar('${o.id}')">🪙 ${o.price}</button>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+  el.innerHTML = html;
+}
+
 function renderRivals(standings) {
   const el = document.getElementById("view-rivals");
-  let html = `<div class="panel">
-    <h2><span>🏆 טבלת חנויות מתחרות בליגה</span><span class="badge amber">עדכון חי</span></h2>
-    <p class="subtitle">התחרה מול 8 סדנאות וחנויות רכב אחרות. מכירה, השכרה וניצחונות בדו-קרב מעלים את השווי שלך בטבלה!</p>
-    <div style="overflow-x:auto;">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>שם החנות / סדנה</th>
-            <th>התמחות</th>
-            <th>שווי חנות</th>
-            <th>מוניטין</th>
-            <th>פעולה</th>
-          </tr>
-        </thead>
-        <tbody>`;
-
+  let html = `<div class="panel"><h2><span>${t("tRivals")}</span></h2><div style="overflow-x:auto;"><table>
+    <thead><tr><th>#</th><th>Shop</th><th>Specialty</th><th>Net Worth</th><th>Rep</th><th>Action</th></tr></thead><tbody>`;
   standings.forEach((row, idx) => {
     const rank = idx + 1;
-    const rankCls = rank === 1 ? "rank-1" : rank === 2 ? "rank-2" : rank === 3 ? "rank-3" : "";
+    const cls = rank === 1 ? "rank-1" : rank === 2 ? "rank-2" : rank === 3 ? "rank-3" : "";
     html += `<tr class="${row.isPlayer ? "player-row" : ""}">
-      <td><span class="rank-pill ${rankCls}">${rank}</span></td>
-      <td>${row.name}<div class="car-meta">נמכרו: ${row.carsSold}</div></td>
+      <td><span class="rank-pill ${cls}">${rank}</span></td>
+      <td>${row.name}</td>
       <td>${row.specialty}</td>
       <td>🪙 ${row.netWorth.toLocaleString()}</td>
       <td>⭐ ${row.rep}</td>
-      <td>${row.isPlayer ? '<span class="badge green">החנות שלך</span>' : `<button class="btn btn-purple btn-sm" onclick="challengeRival('${row.id}')">⚔️ דו-קרב</button>`}</td>
+      <td>${row.isPlayer ? "⭐" : `<button class="btn btn-purple btn-sm" onclick="challengeRival('${row.id}')">⚔️</button>`}</td>
     </tr>`;
   });
-
   html += `</tbody></table></div></div>`;
   el.innerHTML = html;
 }
@@ -1136,7 +1357,7 @@ function renderDyno() {
   const el = document.getElementById("view-dyno");
   const garageCars = state.cars.filter(c => !(c.rental && c.rental.active));
   if (garageCars.length === 0) {
-    el.innerHTML = `<div class="panel"><p class="subtitle">אין רכבים פנויים בגאראז' לבדיקת דיינו כרגע (רכבים מושכרים יחזרו בסיום התקופה).</p></div>`;
+    el.innerHTML = `<div class="panel"><p class="subtitle">${t("emptyGarage")}</p></div>`;
     return;
   }
   if (!state.selectedDynoCarId || !garageCars.some(c => c.id === state.selectedDynoCarId)) {
@@ -1144,69 +1365,67 @@ function renderDyno() {
   }
   const car = garageCars.find(c => c.id === state.selectedDynoCarId);
   const effHp = getEffectiveHp(car);
-  const pct = Math.min(100, Math.round((effHp / 700) * 100));
+  const pct = Math.min(100, Math.round((effHp / 750) * 100));
 
-  let html = `<div class="panel">
-    <h2><span>⚡ עמדת דיינו ומפות ניהול ECU</span></h2>
-    <p class="subtitle">התאם מפת מנוע לפי המטרה: מפת השכרה מפחיתה בלאי ומגדילה הכנסה יומית, ומפת מסלול ממקסמת כ"ס למכירה ודו-קרב.</p>
+  el.innerHTML = `<div class="panel">
+    <h2><span>${t("tDyno")}</span></h2>
     <div style="margin-bottom:10px;">
-      <label class="car-meta">בחר רכב על הדיינו: </label>
       <select onchange="state.selectedDynoCarId=this.value; render();">
-        ${garageCars.map(c => `<option value="${c.id}" ${c.id === car.id ? "selected" : ""}>${c.name} (${getEffectiveHp(c)} כ"ס)</option>`).join("")}
+        ${garageCars.map(c => `<option value="${c.id}" ${c.id === car.id ? "selected" : ""}>${c.name} (${getEffectiveHp(c)} HP)</option>`).join("")}
       </select>
     </div>
     <div class="car-card">
-      <div class="flex-between">
-        <b>${car.name}</b>
-        <span class="badge amber">הספק נמדד: ${effHp} כ"ס</span>
-      </div>
+      <div class="flex-between"><b>${car.name}</b><span class="badge amber">${effHp} HP</span></div>
       <div class="dyno-bar-wrap"><div class="dyno-bar" style="width:${pct}%"></div></div>
       <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:10px;">
-        <button class="btn btn-sm ${car.ecuMap === "eco" ? "btn-cyan" : ""}" onclick="setEcuMap('${car.id}', 'eco')">🔑 מפת השכרה</button>
-        <button class="btn btn-sm ${car.ecuMap === "street" ? "btn-amber" : ""}" onclick="setEcuMap('${car.id}', 'street')">🛣️ מפת כביש</button>
-        <button class="btn btn-sm ${car.ecuMap === "track" ? "btn-purple" : ""}" onclick="setEcuMap('${car.id}', 'track')">🏁 מפת מסלול</button>
+        <button class="btn btn-sm ${car.ecuMap === "eco" ? "btn-cyan" : ""}" onclick="setEcuMap('${car.id}', 'eco')">🔑 ECO / Rent</button>
+        <button class="btn btn-sm ${car.ecuMap === "street" ? "btn-amber" : ""}" onclick="setEcuMap('${car.id}', 'street')">🛣️ Street</button>
+        <button class="btn btn-sm ${car.ecuMap === "track" ? "btn-purple" : ""}" onclick="setEcuMap('${car.id}', 'track')">🏁 Track</button>
       </div>
     </div>
   </div>`;
-  el.innerHTML = html;
 }
 
 function renderStaff() {
   const el = document.getElementById("view-staff");
+  const nextWs = WORKSHOP_TIERS.find(w => w.level === state.workshopLevel + 1);
   const expCost = 600 + (state.garageCapacity - 3) * 450;
+
   el.innerHTML = `<div class="panel">
-    <h2><span>👷 צוות הסדנה, מחסן חלפים והרחבה</span></h2>
-    <div class="car-card">
+    <h2><span>${t("tStaff")}</span></h2>
+
+    <div class="vip-card">
       <div class="flex-between">
         <div>
-          <b>🏠 הרחבת קיבולת גאראז'</b>
-          <div class="car-meta">כרגע: ${state.garageCapacity} מקומות (מאפשר להחזיק ולהשכיר יותר רכבים במקביל)</div>
+          <b>${t("wsUpgradeTitle")}</b>
+          <div class="car-meta">${t("wsUpgradeDesc")} (${t("wsLevel")} ${state.workshopLevel}/5 -> ${t("maxCarUpg")} ${getWorkshopMaxCarLevel()})</div>
         </div>
-        <button class="btn btn-amber btn-sm" onclick="expandGarage()">הרחב ל-${state.garageCapacity + 1} (🪙 ${expCost})</button>
+        ${nextWs
+          ? `<button class="btn btn-amber btn-sm" onclick="upgradeWorkshopLevel()">${t("upgradeWsBtn")} ${nextWs.level} (Max Lv.${nextWs.maxCarLevel}) • 🪙 ${nextWs.upgradeCost}</button>`
+          : `<span class="badge green">${t("maxWsReached")}</span>`}
       </div>
     </div>
 
     <div class="car-card">
-      <h3>📦 מחסן חלפים (מחירי שוק משתנים מדי יום)</h3>
-      <div class="actions-grid">
-        <button class="btn btn-sm" onclick="buyPart('turbo')">קנה קיט טורבו (🪙 ${state.partPrices.turbo}) • במלאי: ${state.partsStock.turbo}</button>
-        <button class="btn btn-sm" onclick="buyPart('interior')">קנה ערכת פנים (🪙 ${state.partPrices.interior}) • במלאי: ${state.partsStock.interior}</button>
+      <div class="flex-between">
+        <div><b>🏠 Garage Capacity (${state.garageCapacity} slots)</b></div>
+        <button class="btn btn-amber btn-sm" onclick="expandGarage()">+1 Slot (🪙 ${expCost})</button>
       </div>
     </div>
 
     <div class="car-card">
-      <h3>🎓 גיוס והכשרת צוות</h3>
+      <h3>🎓 Staff Training</h3>
       <div class="flex-between" style="margin-bottom:8px;">
-        <div><b>מכונאי ראשי (רמה ${state.staff.mechanic}/5)</b><div class="car-meta">מוזיל שיפוצים ומגדיל הכנסות תיקון מהיר</div></div>
-        <button class="btn btn-blue btn-sm" onclick="hireOrTrainStaff('mechanic')">הכשרה (🪙 ${350 + state.staff.mechanic * 250})</button>
+        <div><b>Mechanic (Lv.${state.staff.mechanic}/5)</b></div>
+        <button class="btn btn-blue btn-sm" onclick="hireOrTrainStaff('mechanic')">Train (🪙 ${350 + state.staff.mechanic * 250})</button>
       </div>
       <div class="flex-between" style="margin-bottom:8px;">
-        <div><b>מומחה עיצוב פנים (רמה ${state.staff.interiorPro}/5)</b><div class="car-meta">מעלה תעריף השכרה יומי ושווי רכבים</div></div>
-        <button class="btn btn-blue btn-sm" onclick="hireOrTrainStaff('interiorPro')">הכשרה (🪙 ${350 + state.staff.interiorPro * 250})</button>
+        <div><b>Interior Specialist (Lv.${state.staff.interiorPro}/5)</b></div>
+        <button class="btn btn-blue btn-sm" onclick="hireOrTrainStaff('interiorPro')">Train (🪙 ${350 + state.staff.interiorPro * 250})</button>
       </div>
       <div class="flex-between">
-        <div><b>מהנדס דיינו וטיונינג (רמה ${state.staff.tuner}/5)</b><div class="car-meta">מוסיף כוחות סוס בכל שדרוג ומפה</div></div>
-        <button class="btn btn-blue btn-sm" onclick="hireOrTrainStaff('tuner')">הכשרה (🪙 ${350 + state.staff.tuner * 250})</button>
+        <div><b>Dyno Tuner (Lv.${state.staff.tuner}/5)</b></div>
+        <button class="btn btn-blue btn-sm" onclick="hireOrTrainStaff('tuner')">Train (🪙 ${350 + state.staff.tuner * 250})</button>
       </div>
     </div>
   </div>`;
@@ -1215,15 +1434,13 @@ function renderStaff() {
 function renderLog() {
   const el = document.getElementById("view-log");
   el.innerHTML = `<div class="panel">
-    <h2><span>📋 יומן פעילות וניהול שמירה</span></h2>
+    <h2><span>${t("tLog")}</span></h2>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-      <button class="btn btn-green btn-sm" onclick="exportSave()">💾 ייצוא גיבוי שמירה</button>
-      <button class="btn btn-blue btn-sm" onclick="importSave()">📥 שחזור מגיבוי</button>
-      <button class="btn btn-red btn-sm" onclick="resetGame()">🗑️ איפוס משחק</button>
+      <button class="btn btn-green btn-sm" onclick="exportSave()">💾 Export</button>
+      <button class="btn btn-blue btn-sm" onclick="importSave()">📥 Import</button>
+      <button class="btn btn-red btn-sm" onclick="resetGame()">🗑️ Reset</button>
     </div>
-    <div class="log-list">
-      ${state.logs.map(l => `<div class="log-item">${l}</div>`).join("")}
-    </div>
+    <div class="log-list">${state.logs.map(l => `<div class="log-item">${l}</div>`).join("")}</div>
   </div>`;
 }
 
