@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Vehicle Workshop – VIP, Rentals & League (v10.1)</title>
+  <title>Vehicle Workshop – VIP, Rentals & League (v10.2)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -244,10 +244,9 @@
 </head>
 <body>
 <div class="container">
-  <!-- Header & Dashboard -->
   <div class="panel">
     <div class="badges">
-      <span class="badge green" id="verBadge">v10.1</span>
+      <span class="badge green" id="verBadge">v10.2</span>
       <span class="badge blue" id="wsLevelBadge">סדנה רמה 1</span>
       <span class="badge amber" id="rankBadge">#9</span>
       <span class="badge purple" id="repBadge">50/100</span>
@@ -289,7 +288,6 @@
     </div>
   </div>
 
-  <!-- Navigation Tabs -->
   <div class="tabs">
     <button type="button" class="tab-btn active" id="tab-garage" onclick="setTab('garage')">🏠 גאראז'</button>
     <button type="button" class="tab-btn" id="tab-vip" onclick="setTab('vip')">👑 בקשות VIP</button>
@@ -302,7 +300,6 @@
     <button type="button" class="btn btn-sm" id="tab-log" onclick="setTab('log')">📋 יומן וגיבוי שמירה</button>
   </div>
 
-  <!-- Tab Contents -->
   <div id="view-garage" class="tab-view"></div>
   <div id="view-vip" class="tab-view" style="display:none;"></div>
   <div id="view-market" class="tab-view" style="display:none;"></div>
@@ -315,15 +312,11 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY = "vehicle_workshop_v10_1_save";
-
-window.onerror = function (msg) {
-  showToast("התגלתה שגיאה קלה והמערכת התאוששה: " + msg);
-};
+const STORAGE_KEY = "vehicle_workshop_v10_2_save";
 
 const I18N = {
   he: {
-    ver: "גרסה 10.1 - מתוקן ויציב",
+    ver: "גרסה 10.2 - מתוקן",
     title: "סדנת הרכב – שדרוג, VIP והשכרה",
     sub: "שדרג את רמת הסדנה כדי לפתוח שיפורים מתקדמים לרכבים, השלם בקשות VIP, השכר רכבים והתחרה בליגת החנויות!",
     cash: "קופה זמינה",
@@ -363,7 +356,7 @@ const I18N = {
     maxWsReached: "הסדנה ברמה המקסימלית (5)!"
   },
   ru: {
-    ver: "Версия 10.1 - Исправлено",
+    ver: "Версия 10.2 - Исправлено",
     title: "Автомастерская – Тюнинг, VIP и Аренда",
     sub: "Повышайте уровень мастерской для глубокого тюнинга авто, выполняйте VIP-заказы, сдавайте машины в аренду и побеждайте конкурентов!",
     cash: "Баланс кассы",
@@ -403,7 +396,7 @@ const I18N = {
     maxWsReached: "Максимальный уровень мастерской (5)!"
   },
   en: {
-    ver: "v10.1 - Fixed & Stable",
+    ver: "v10.2 - Fixed",
     title: "Vehicle Workshop – Tune, VIP & Rent",
     sub: "Upgrade your workshop level to unlock higher car upgrade tiers, complete VIP requests, rent out vehicles, and top the rival league!",
     cash: "Available Cash",
@@ -443,7 +436,7 @@ const I18N = {
     maxWsReached: "Max Workshop Level (5) Reached!"
   },
   es: {
-    ver: "v10.1 - Corregido",
+    ver: "v10.2 - Corregido",
     title: "Taller Vehicular – Mejora, VIP y Alquiler",
     sub: "¡Sube el nivel de tu taller para desbloquear mejoras de autos, cumple pedidos VIP, alquila coches y lidera la liga!",
     cash: "Caja Disponible",
@@ -483,7 +476,7 @@ const I18N = {
     maxWsReached: "¡Nivel máximo alcanzado (5)!"
   },
   de: {
-    ver: "v10.1 - Korrigiert",
+    ver: "v10.2 - Korrigiert",
     title: "KFZ-Werkstatt – Tuning, VIP & Vermietung",
     sub: "Verbessere deine Werkstatt-Stufe für höhere Auto-Upgrades, erfülle VIP-Aufträge, vermiete Autos und führe die Liga an!",
     cash: "Kontostand",
@@ -524,11 +517,6 @@ const I18N = {
   }
 };
 
-function t(key) {
-  const dict = I18N[state.lang] || I18N.he;
-  return dict[key] || I18N.he[key] || key;
-}
-
 const WORKSHOP_TIERS = [
   { level: 1, name: "סדנה שכונתית", maxCarLevel: 2, upgradeCost: 0 },
   { level: 2, name: "מוסך משודרג", maxCarLevel: 4, upgradeCost: 1100 },
@@ -565,9 +553,22 @@ const ECU_MAPS = {
   track: { name: "Track Full-Boost", hpMult: 1.18, wearMult: 1.8, rentBonus: 0.9, sellBonus: 1.26 }
 };
 
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
+}
+
+window.onerror = function (msg) {
+  showToast("התגלתה שגיאה קלה והמערכת התאוששה: " + msg);
+};
+
 function defaultState() {
   return {
-    version: "10.1",
+    version: "10.2",
     lang: "he",
     shopName: "My Workshop",
     workshopLevel: 1,
@@ -588,15 +589,86 @@ function defaultState() {
     rivals: JSON.parse(JSON.stringify(INITIAL_RIVALS)),
     selectedDynoCarId: null,
     activeTab: "garage",
-    logs: ["Day 1: Welcome to v10.1! All buttons and systems are ready."]
+    logs: ["Day 1: Welcome to v10.2! All buttons and systems are ready."]
   };
 }
 
-let state = loadState();
+let state = defaultState();
+
+function t(key) {
+  const lang = (typeof state !== "undefined" && state && state.lang) ? state.lang : "he";
+  const dict = I18N[lang] || I18N.he;
+  return dict[key] || I18N.he[key] || key;
+}
+
+function getWorkshopMaxCarLevelForLevel(lvl) {
+  const tier = WORKSHOP_TIERS.find(w => w.level === lvl) || WORKSHOP_TIERS[0];
+  return tier.maxCarLevel;
+}
+
+function getWorkshopMaxCarLevel() {
+  return getWorkshopMaxCarLevelForLevel(state.workshopLevel);
+}
+
+function generateMarketOffers(day) {
+  const offers = [];
+  for (let i = 0; i < 4; i++) {
+    const tpl = CAR_TEMPLATES[Math.floor(Math.random() * CAR_TEMPLATES.length)];
+    const isSalvage = i === 3 || Math.random() < 0.25;
+    const cond = isSalvage ? (30 + Math.floor(Math.random() * 25)) : (60 + Math.floor(Math.random() * 25));
+    const interior = isSalvage ? (35 + Math.floor(Math.random() * 25)) : (55 + Math.floor(Math.random() * 30));
+    const discount = isSalvage ? 0.58 : (0.88 + Math.random() * 0.22);
+    const price = Math.round((tpl.baseCost * discount) / 10) * 10;
+    offers.push({
+      id: "m_" + Date.now() + "_" + i + "_" + Math.floor(Math.random() * 999),
+      name: tpl.name,
+      origin: isSalvage ? "Salvage Auction" : tpl.origin,
+      hp: tpl.baseHp,
+      condition: cond,
+      interior: interior,
+      price: price,
+      isSalvage: isSalvage
+    });
+  }
+  return offers;
+}
+
+function generateVipRequests(day, wsLevel) {
+  const clients = [
+    { name: "Viktor Volkov (VIP Collector)", mult: 1.55, repGain: 6 },
+    { name: "Elena Rostova (Motorsport VIP)", mult: 1.65, repGain: 7 },
+    { name: "Marcus Vance (Executive VIP)", mult: 1.50, repGain: 5 },
+    { name: "Kenji Takahashi (JDM VIP)", mult: 1.70, repGain: 8 }
+  ];
+  const reqs = [];
+  const maxAllowed = getWorkshopMaxCarLevelForLevel(wsLevel);
+  for (let i = 0; i < 3; i++) {
+    const cl = clients[(day + i) % clients.length];
+    const reqUpgLevel = Math.min(maxAllowed, Math.max(1, wsLevel + (i % 2)));
+    const reqHp = 180 + wsLevel * 50 + i * 30;
+    const reqCond = 75 + (i % 2) * 10;
+    const reqInt = 70 + (i % 3) * 10;
+    const reqMap = i === 0 ? "street" : i === 1 ? "track" : "any";
+    reqs.push({
+      id: "vip_" + Date.now() + "_" + i + "_" + Math.floor(Math.random() * 999),
+      clientName: cl.name,
+      minHp: reqHp,
+      minUpgradeLevel: reqUpgLevel,
+      minCondition: reqCond,
+      minInterior: reqInt,
+      requiredMap: reqMap,
+      bonusMult: cl.mult,
+      repGain: cl.repGain,
+      daysLeft: 4 + (i % 3)
+    });
+  }
+  return reqs;
+}
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
+      || localStorage.getItem("vehicle_workshop_v10_1_save")
       || localStorage.getItem("vehicle_workshop_v10_save")
       || localStorage.getItem("vehicle_workshop_v9_save");
     if (!raw) {
@@ -607,7 +679,7 @@ function loadState() {
     }
     const parsed = JSON.parse(raw);
     const merged = Object.assign({}, defaultState(), parsed);
-    merged.version = "10.1";
+    merged.version = "10.2";
     merged.workshopLevel = Math.max(1, Math.min(5, Number(merged.workshopLevel) || 1));
     if (!Array.isArray(merged.rivals) || merged.rivals.length === 0) {
       merged.rivals = JSON.parse(JSON.stringify(INITIAL_RIVALS));
@@ -643,6 +715,8 @@ function loadState() {
   }
 }
 
+state = loadState();
+
 function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
@@ -650,75 +724,6 @@ function saveState() {
 function addLog(msg) {
   state.logs.unshift(`Day ${state.day}: ${msg}`);
   if (state.logs.length > 50) state.logs.pop();
-}
-
-function showToast(msg) {
-  const el = document.getElementById("toast");
-  if (!el) return;
-  el.textContent = msg;
-  el.style.display = "block";
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
-}
-
-function getWorkshopMaxCarLevel() {
-  const tier = WORKSHOP_TIERS.find(w => w.level === state.workshopLevel) || WORKSHOP_TIERS[0];
-  return tier.maxCarLevel;
-}
-
-function generateMarketOffers(day) {
-  const offers = [];
-  for (let i = 0; i < 4; i++) {
-    const tpl = CAR_TEMPLATES[Math.floor(Math.random() * CAR_TEMPLATES.length)];
-    const isSalvage = i === 3 || Math.random() < 0.25;
-    const cond = isSalvage ? (30 + Math.floor(Math.random() * 25)) : (60 + Math.floor(Math.random() * 25));
-    const interior = isSalvage ? (35 + Math.floor(Math.random() * 25)) : (55 + Math.floor(Math.random() * 30));
-    const discount = isSalvage ? 0.58 : (0.88 + Math.random() * 0.22);
-    const price = Math.round((tpl.baseCost * discount) / 10) * 10;
-    offers.push({
-      id: "m_" + Date.now() + "_" + i + "_" + Math.floor(Math.random() * 999),
-      name: tpl.name,
-      origin: isSalvage ? "Salvage Auction" : tpl.origin,
-      hp: tpl.baseHp,
-      condition: cond,
-      interior: interior,
-      price: price,
-      isSalvage: isSalvage
-    });
-  }
-  return offers;
-}
-
-function generateVipRequests(day, wsLevel) {
-  const clients = [
-    { name: "Viktor Volkov (VIP Collector)", mult: 1.55, repGain: 6 },
-    { name: "Elena Rostova (Motorsport VIP)", mult: 1.65, repGain: 7 },
-    { name: "Marcus Vance (Executive VIP)", mult: 1.50, repGain: 5 },
-    { name: "Kenji Takahashi (JDM VIP)", mult: 1.70, repGain: 8 }
-  ];
-  const reqs = [];
-  const maxAllowed = getWorkshopMaxCarLevel();
-  for (let i = 0; i < 3; i++) {
-    const cl = clients[(day + i) % clients.length];
-    const reqUpgLevel = Math.min(maxAllowed, Math.max(1, wsLevel + (i % 2)));
-    const reqHp = 180 + wsLevel * 50 + i * 30;
-    const reqCond = 75 + (i % 2) * 10;
-    const reqInt = 70 + (i % 3) * 10;
-    const reqMap = i === 0 ? "street" : i === 1 ? "track" : "any";
-    reqs.push({
-      id: "vip_" + Date.now() + "_" + i + "_" + Math.floor(Math.random() * 999),
-      clientName: cl.name,
-      minHp: reqHp,
-      minUpgradeLevel: reqUpgLevel,
-      minCondition: reqCond,
-      minInterior: reqInt,
-      requiredMap: reqMap,
-      bonusMult: cl.mult,
-      repGain: cl.repGain,
-      daysLeft: 4 + (i % 3)
-    });
-  }
-  return reqs;
 }
 
 function getEffectiveHp(car) {
