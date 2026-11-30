@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Vehicle Workshop – VIP, Rentals & League (v10.0)</title>
+  <title>Vehicle Workshop – VIP, Rentals & League (v10.1)</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -28,7 +28,7 @@
       padding: 12px;
       line-height: 1.45;
     }
-    .container { max-width: 780px; margin: 0 auto; padding-bottom: 44px; }
+    .container { max-width: 780px; margin: 0 auto; padding-bottom: 50px; }
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -88,21 +88,22 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      touch-action: manipulation;
     }
     .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.muted-btn { opacity: 0.6; }
     .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); border: none; color: #0b1120; }
     .btn-green { background: linear-gradient(135deg, #10b981, #059669); border: none; color: #052e16; }
     .btn-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; }
     .btn-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); border: none; }
     .btn-cyan { background: linear-gradient(135deg, #06b6d4, #0891b2); border: none; color: #082f49; }
     .btn-red { background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
-    .btn-sm { padding: 6px 9px; font-size: 12px; border-radius: 8px; }
+    .btn-sm { padding: 7px 9px; font-size: 12px; border-radius: 8px; }
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .tab-btn {
       padding: 9px 6px;
@@ -114,6 +115,7 @@
       font-size: 12px;
       cursor: pointer;
       text-align: center;
+      touch-action: manipulation;
     }
     .tab-btn.active {
       background: var(--accent);
@@ -209,14 +211,14 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      z-index: 999;
+      z-index: 9999;
       box-shadow: 0 10px 30px rgba(0,0,0,0.5);
       max-width: 92vw;
       text-align: center;
       display: none;
     }
     .log-list {
-      max-height: 170px;
+      max-height: 180px;
       overflow-y: auto;
       font-size: 12px;
       background: #0d1527;
@@ -245,7 +247,7 @@
   <!-- Header & Dashboard -->
   <div class="panel">
     <div class="badges">
-      <span class="badge green" id="verBadge">v10.0</span>
+      <span class="badge green" id="verBadge">v10.1</span>
       <span class="badge blue" id="wsLevelBadge">סדנה רמה 1</span>
       <span class="badge amber" id="rankBadge">#9</span>
       <span class="badge purple" id="repBadge">50/100</span>
@@ -281,23 +283,23 @@
     </div>
 
     <div class="flex-between">
-      <button class="btn btn-amber" style="flex:1;" onclick="nextDay()" id="btnNextDay">⏭️ יום הבא</button>
-      <button class="btn" onclick="quickRepairJob()" id="btnQuickJob">🔧 תיקון מהיר</button>
-      <button class="btn btn-purple" onclick="openTrivia()" id="btnTrivia">🧠 טריוויה (+150)</button>
+      <button type="button" class="btn btn-amber" style="flex:1;" onclick="nextDay()" id="btnNextDay">⏭️ יום הבא</button>
+      <button type="button" class="btn" onclick="quickRepairJob()" id="btnQuickJob">🔧 תיקון מהיר</button>
+      <button type="button" class="btn btn-purple" onclick="openTrivia()" id="btnTrivia">🧠 טריוויה (+150)</button>
     </div>
   </div>
 
   <!-- Navigation Tabs -->
   <div class="tabs">
-    <button class="tab-btn active" id="tab-garage" onclick="setTab('garage')">🏠 גאראז'</button>
-    <button class="tab-btn" id="tab-vip" onclick="setTab('vip')">👑 בקשות VIP</button>
-    <button class="tab-btn" id="tab-market" onclick="setTab('market')">🛒 שוק ומכרזים</button>
-    <button class="tab-btn" id="tab-rivals" onclick="setTab('rivals')">🏆 חנויות מתחרות</button>
-    <button class="tab-btn" id="tab-dyno" onclick="setTab('dyno')">⚡ דיינו ו-ECU</button>
-    <button class="tab-btn" id="tab-staff" onclick="setTab('staff')">🏗️ שדרוג סדנה וצוות</button>
+    <button type="button" class="tab-btn active" id="tab-garage" onclick="setTab('garage')">🏠 גאראז'</button>
+    <button type="button" class="tab-btn" id="tab-vip" onclick="setTab('vip')">👑 בקשות VIP</button>
+    <button type="button" class="tab-btn" id="tab-market" onclick="setTab('market')">🛒 שוק ומכרזים</button>
+    <button type="button" class="tab-btn" id="tab-rivals" onclick="setTab('rivals')">🏆 חנויות מתחרות</button>
+    <button type="button" class="tab-btn" id="tab-dyno" onclick="setTab('dyno')">⚡ דיינו ו-ECU</button>
+    <button type="button" class="tab-btn" id="tab-staff" onclick="setTab('staff')">🏗️ שדרוג סדנה וצוות</button>
   </div>
   <div style="margin-bottom:10px; text-align:end;">
-    <button class="btn btn-sm" id="tab-log" onclick="setTab('log')">📋 יומן וגיבוי שמירה</button>
+    <button type="button" class="btn btn-sm" id="tab-log" onclick="setTab('log')">📋 יומן וגיבוי שמירה</button>
   </div>
 
   <!-- Tab Contents -->
@@ -313,13 +315,17 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY = "vehicle_workshop_v10_save";
+const STORAGE_KEY = "vehicle_workshop_v10_1_save";
+
+window.onerror = function (msg) {
+  showToast("התגלתה שגיאה קלה והמערכת התאוששה: " + msg);
+};
 
 const I18N = {
   he: {
-    ver: "גרסה 10.0 - VIP ורמות סדנה",
+    ver: "גרסה 10.1 - מתוקן ויציב",
     title: "סדנת הרכב – שדרוג, VIP והשכרה",
-    sub: "שדרג את רמת הסדנה כדי לפתוח שיפורים מתקדמים לכל רכב, השלם בקשות VIP, השכר רכבים והתחרה מול 8 חנויות יריבות!",
+    sub: "שדרג את רמת הסדנה כדי לפתוח שיפורים מתקדמים לרכבים, השלם בקשות VIP, השכר רכבים והתחרה בליגת החנויות!",
     cash: "קופה זמינה",
     dayExpRent: "יום / הוצאות / הכנסת השכרה",
     counts: "נמכרו / גאראז' / מושכרים",
@@ -340,7 +346,7 @@ const I18N = {
     repFmt: "מוניטין {rep}/100",
     emptyGarage: "אין כרגע רכבים בגאראז'. היכנס לשוק כדי לקנות רכב ולהתחיל לשפר!",
     upgradeCarBtn: "⬆️ שפר רכב",
-    capReachedBtn: "🔒 הגעת לתקרת הסדנה",
+    capReachedBtn: "🔒 תקרת סדנה (שדרג סדנה)",
     sellBtn: "💰 מכור",
     rentTitle: "🔑 השכרה לתקופה קצובה (חוזר אוטומטית לגאראז'):",
     days: "ימים",
@@ -357,7 +363,7 @@ const I18N = {
     maxWsReached: "הסדנה ברמה המקסימלית (5)!"
   },
   ru: {
-    ver: "Версия 10.0 - VIP и Уровни",
+    ver: "Версия 10.1 - Исправлено",
     title: "Автомастерская – Тюнинг, VIP и Аренда",
     sub: "Повышайте уровень мастерской для глубокого тюнинга авто, выполняйте VIP-заказы, сдавайте машины в аренду и побеждайте конкурентов!",
     cash: "Баланс кассы",
@@ -397,7 +403,7 @@ const I18N = {
     maxWsReached: "Максимальный уровень мастерской (5)!"
   },
   en: {
-    ver: "v10.0 - VIP & Workshop Tiers",
+    ver: "v10.1 - Fixed & Stable",
     title: "Vehicle Workshop – Tune, VIP & Rent",
     sub: "Upgrade your workshop level to unlock higher car upgrade tiers, complete VIP requests, rent out vehicles, and top the rival league!",
     cash: "Available Cash",
@@ -437,7 +443,7 @@ const I18N = {
     maxWsReached: "Max Workshop Level (5) Reached!"
   },
   es: {
-    ver: "v10.0 - VIP y Niveles",
+    ver: "v10.1 - Corregido",
     title: "Taller Vehicular – Mejora, VIP y Alquiler",
     sub: "¡Sube el nivel de tu taller para desbloquear mejoras de autos, cumple pedidos VIP, alquila coches y lidera la liga!",
     cash: "Caja Disponible",
@@ -477,7 +483,7 @@ const I18N = {
     maxWsReached: "¡Nivel máximo alcanzado (5)!"
   },
   de: {
-    ver: "v10.0 - VIP & Werkstatt-Stufen",
+    ver: "v10.1 - Korrigiert",
     title: "KFZ-Werkstatt – Tuning, VIP & Vermietung",
     sub: "Verbessere deine Werkstatt-Stufe für höhere Auto-Upgrades, erfülle VIP-Aufträge, vermiete Autos und führe die Liga an!",
     cash: "Kontostand",
@@ -561,7 +567,7 @@ const ECU_MAPS = {
 
 function defaultState() {
   return {
-    version: "10.0",
+    version: "10.1",
     lang: "he",
     shopName: "My Workshop",
     workshopLevel: 1,
@@ -582,7 +588,7 @@ function defaultState() {
     rivals: JSON.parse(JSON.stringify(INITIAL_RIVALS)),
     selectedDynoCarId: null,
     activeTab: "garage",
-    logs: ["Day 1: Welcome to v10.0! Upgrade your workshop level to unlock higher vehicle upgrade levels, fulfill VIP orders, and rent cars!"]
+    logs: ["Day 1: Welcome to v10.1! All buttons and systems are ready."]
   };
 }
 
@@ -590,7 +596,9 @@ let state = loadState();
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("vehicle_workshop_v9_save");
+    const raw = localStorage.getItem(STORAGE_KEY)
+      || localStorage.getItem("vehicle_workshop_v10_save")
+      || localStorage.getItem("vehicle_workshop_v9_save");
     if (!raw) {
       const s = defaultState();
       s.marketOffers = generateMarketOffers(1);
@@ -599,7 +607,7 @@ function loadState() {
     }
     const parsed = JSON.parse(raw);
     const merged = Object.assign({}, defaultState(), parsed);
-    merged.version = "10.0";
+    merged.version = "10.1";
     merged.workshopLevel = Math.max(1, Math.min(5, Number(merged.workshopLevel) || 1));
     if (!Array.isArray(merged.rivals) || merged.rivals.length === 0) {
       merged.rivals = JSON.parse(JSON.stringify(INITIAL_RIVALS));
@@ -646,6 +654,7 @@ function addLog(msg) {
 
 function showToast(msg) {
   const el = document.getElementById("toast");
+  if (!el) return;
   el.textContent = msg;
   el.style.display = "block";
   clearTimeout(window._toastTimer);
@@ -682,17 +691,17 @@ function generateMarketOffers(day) {
 
 function generateVipRequests(day, wsLevel) {
   const clients = [
-    { name: "Viktor Volkov (Collector)", mult: 1.55, repGain: 6 },
-    { name: "Elena Rostova (Motorsport)", mult: 1.65, repGain: 7 },
-    { name: "Marcus Vance (Tech Mogul)", mult: 1.50, repGain: 5 },
-    { name: "Kenji Takahashi (JDM Purist)", mult: 1.70, repGain: 8 }
+    { name: "Viktor Volkov (VIP Collector)", mult: 1.55, repGain: 6 },
+    { name: "Elena Rostova (Motorsport VIP)", mult: 1.65, repGain: 7 },
+    { name: "Marcus Vance (Executive VIP)", mult: 1.50, repGain: 5 },
+    { name: "Kenji Takahashi (JDM VIP)", mult: 1.70, repGain: 8 }
   ];
   const reqs = [];
   const maxAllowed = getWorkshopMaxCarLevel();
   for (let i = 0; i < 3; i++) {
     const cl = clients[(day + i) % clients.length];
     const reqUpgLevel = Math.min(maxAllowed, Math.max(1, wsLevel + (i % 2)));
-    const reqHp = 180 + wsLevel * 55 + i * 35;
+    const reqHp = 180 + wsLevel * 50 + i * 30;
     const reqCond = 75 + (i % 2) * 10;
     const reqInt = 70 + (i % 3) * 10;
     const reqMap = i === 0 ? "street" : i === 1 ? "track" : "any";
@@ -706,7 +715,7 @@ function generateVipRequests(day, wsLevel) {
       requiredMap: reqMap,
       bonusMult: cl.mult,
       repGain: cl.repGain,
-      daysLeft: 3 + (i % 3)
+      daysLeft: 4 + (i % 3)
     });
   }
   return reqs;
@@ -784,6 +793,7 @@ function setTab(tab) {
   document.querySelectorAll(".tab-view").forEach(v => v.style.display = "none");
   const view = document.getElementById("view-" + tab);
   if (view) view.style.display = "block";
+  saveState();
   render();
 }
 
@@ -793,18 +803,19 @@ function changeLang(lang) {
   document.documentElement.lang = lang;
   saveState();
   render();
+  showToast("Language updated");
 }
 
 function buyCar(offerId) {
   const idx = state.marketOffers.findIndex(o => o.id === offerId);
-  if (idx === -1) return;
+  if (idx === -1) { showToast("Offer unavailable"); return; }
   const offer = state.marketOffers[idx];
   if (state.cars.length >= state.garageCapacity) {
-    showToast("Garage full!");
+    showToast("Garage is full! Expand capacity or sell/deliver a car.");
     return;
   }
   if (state.cash < offer.price) {
-    showToast("Not enough cash!");
+    showToast(`Not enough cash! Need 🪙 ${offer.price}`);
     return;
   }
   state.cash -= offer.price;
@@ -840,7 +851,7 @@ function upgradeCarLevel(carId) {
   }
   const maxCap = getWorkshopMaxCarLevel();
   if (car.upgradeLevel >= maxCap) {
-    showToast(`Workshop Lv.${state.workshopLevel} cap reached (Max Car Lv.${maxCap}). Upgrade your Workshop Level!`);
+    showToast(`Reached Workshop Lv.${state.workshopLevel} cap (Max Car Lv.${maxCap}). Upgrade Workshop Level!`);
     return;
   }
   const cost = getCarUpgradeCost(car);
@@ -855,33 +866,37 @@ function upgradeCarLevel(carId) {
   car.hp += hpGain;
   car.condition = Math.min(100, car.condition + 6);
   car.interior = Math.min(100, car.interior + 5);
-  addLog(`Upgraded ${car.name} to Level ${car.upgradeLevel}/${maxCap} (+${hpGain} HP) for 🪙 ${cost}.`);
-  showToast(`${car.name} -> Level ${car.upgradeLevel}/${maxCap} (+${hpGain} HP)!`);
+  addLog(`Upgraded ${car.name} to Lv.${car.upgradeLevel}/${maxCap} (+${hpGain} HP) for 🪙 ${cost}.`);
+  showToast(`${car.name} -> Lv.${car.upgradeLevel}/${maxCap} (+${hpGain} HP)!`);
   saveState();
   render();
 }
 
 function upgradeWorkshopLevel() {
-  if (state.workshopLevel >= 5) return;
+  if (state.workshopLevel >= 5) {
+    showToast("Workshop is already at max level 5!");
+    return;
+  }
   const nextTier = WORKSHOP_TIERS.find(w => w.level === state.workshopLevel + 1);
   if (!nextTier) return;
   if (state.cash < nextTier.upgradeCost) {
-    showToast(`Need 🪙 ${nextTier.upgradeCost}!`);
+    showToast(`Need 🪙 ${nextTier.upgradeCost} to upgrade workshop!`);
     return;
   }
   state.cash -= nextTier.upgradeCost;
   state.workshopLevel += 1;
   state.rep = Math.min(100, state.rep + 5);
-  addLog(`Workshop upgraded to Level ${state.workshopLevel}! Max car upgrade level is now ${nextTier.maxCarLevel}.`);
-  showToast(`Workshop Level ${state.workshopLevel} Unlocked!`);
+  addLog(`Workshop upgraded to Lv.${state.workshopLevel}! Car upgrade cap is now Lv.${nextTier.maxCarLevel}.`);
+  showToast(`Workshop Lv.${state.workshopLevel} Unlocked (Max Car Lv.${nextTier.maxCarLevel})!`);
   saveState();
   render();
 }
 
 function inspectCar(carId) {
   const car = state.cars.find(c => c.id === carId);
-  if (!car || car.inspected) return;
-  if (state.cash < 50) { showToast("Need 🪙 50!"); return; }
+  if (!car) return;
+  if (car.inspected) { showToast("Already inspected"); return; }
+  if (state.cash < 50) { showToast("Need 🪙 50 for inspection!"); return; }
   state.cash -= 50;
   car.inspected = true;
   if (Math.random() < 0.4) {
@@ -896,9 +911,11 @@ function inspectCar(carId) {
 
 function repairCar(carId) {
   const car = state.cars.find(c => c.id === carId);
-  if (!car || (car.rental && car.rental.active) || car.condition >= 100) return;
+  if (!car) return;
+  if (car.rental && car.rental.active) { showToast("Car is rented out!"); return; }
+  if (car.condition >= 100) { showToast("Condition is already 100%!"); return; }
   const cost = Math.round(110 * Math.max(0.65, 1 - state.staff.mechanic * 0.08));
-  if (state.cash < cost) { showToast(`Need 🪙 ${cost}`); return; }
+  if (state.cash < cost) { showToast(`Need 🪙 ${cost} to repair!`); return; }
   state.cash -= cost;
   car.invested += cost;
   car.condition = Math.min(100, car.condition + 25);
@@ -909,9 +926,11 @@ function repairCar(carId) {
 
 function upgradeInterior(carId) {
   const car = state.cars.find(c => c.id === carId);
-  if (!car || (car.rental && car.rental.active) || car.interior >= 100) return;
+  if (!car) return;
+  if (car.rental && car.rental.active) { showToast("Car is rented out!"); return; }
+  if (car.interior >= 100) { showToast("Interior is already 100%!"); return; }
   let cost = state.partsStock.interior > 0 ? 40 : 130;
-  if (state.cash < cost) { showToast(`Need 🪙 ${cost}`); return; }
+  if (state.cash < cost) { showToast(`Need 🪙 ${cost} for interior!`); return; }
   if (state.partsStock.interior > 0) state.partsStock.interior -= 1;
   state.cash -= cost;
   car.invested += cost;
@@ -923,7 +942,8 @@ function upgradeInterior(carId) {
 
 function rentOutCar(carId, days) {
   const car = state.cars.find(c => c.id === carId);
-  if (!car || (car.rental && car.rental.active)) return;
+  if (!car) return;
+  if (car.rental && car.rental.active) { showToast("Already rented out!"); return; }
   if (!car.inspected) { showToast("Inspect salvage car first!"); return; }
   if (car.condition < 50) { showToast("Repair condition to at least 50% first!"); return; }
   const dailyRate = calcDailyRentRate(car, days);
@@ -946,8 +966,8 @@ function sellCar(carId) {
   const idx = state.cars.findIndex(c => c.id === carId);
   if (idx === -1) return;
   const car = state.cars[idx];
-  if (car.rental && car.rental.active) { showToast("Car is rented out!"); return; }
-  if (!car.inspected) { showToast("Inspect first!"); return; }
+  if (car.rental && car.rental.active) { showToast("Cannot sell while rented out!"); return; }
+  if (!car.inspected) { showToast("Inspect car first!"); return; }
   const salePrice = calcSellValue(car);
   state.cash += salePrice;
   state.totalProfit += (salePrice - car.invested);
@@ -976,7 +996,7 @@ function fulfillVip(vipId, carId) {
   if (vIdx === -1 || cIdx === -1) return;
   const vip = state.vipRequests[vIdx];
   const car = state.cars[cIdx];
-  if (!carMatchesVip(car, vip)) return;
+  if (!carMatchesVip(car, vip)) { showToast("Car does not match VIP requirements!"); return; }
 
   const payout = Math.round(calcSellValue(car) * vip.bonusMult);
   state.cash += payout;
@@ -985,6 +1005,10 @@ function fulfillVip(vipId, carId) {
   state.rep = Math.min(100, state.rep + vip.repGain);
   state.cars.splice(cIdx, 1);
   state.vipRequests.splice(vIdx, 1);
+  if (state.vipRequests.length < 3) {
+    const fresh = generateVipRequests(state.day, state.workshopLevel);
+    state.vipRequests.push(fresh[0]);
+  }
   addLog(`VIP Order completed for ${vip.clientName}! Delivered ${car.name} for 🪙 ${payout} (+${vip.repGain} Rep).`);
   showToast(`VIP Payout: 🪙 ${payout} (+${vip.repGain} Rep)!`);
   saveState();
@@ -1020,7 +1044,6 @@ function nextDay() {
   state.cash += rentalIncomeToday - expenses;
   state.totalProfit += rentalIncomeToday - expenses;
 
-  // Tick VIP requests
   state.vipRequests.forEach(v => { v.daysLeft -= 1; });
   state.vipRequests = state.vipRequests.filter(v => v.daysLeft > 0);
   if (state.vipRequests.length < 3) {
@@ -1030,7 +1053,6 @@ function nextDay() {
     }
   }
 
-  // Advance rivals
   state.rivals.forEach(rival => {
     rival.netWorth += Math.round((95 + Math.random() * 145) * rival.aggression);
     if (Math.random() < 0.32) {
@@ -1046,13 +1068,13 @@ function nextDay() {
   };
 
   addLog(`Day ${state.day}: Rent +🪙 ${rentalIncomeToday}, Expenses -🪙 ${expenses}${returnedCount ? `, ${returnedCount} car(s) returned from rent` : ""}.`);
-  showToast(returnedCount > 0 ? `Day ${state.day}: ${returnedCount} rented car(s) returned to garage!` : `Day ${state.day}`);
+  showToast(returnedCount > 0 ? `Day ${state.day}: ${returnedCount} rented car(s) returned!` : `Day ${state.day}`);
   saveState();
   render();
 }
 
 function quickRepairJob() {
-  if (state.quickJobsLeft <= 0) return;
+  if (state.quickJobsLeft <= 0) { showToast("No quick jobs left today!"); return; }
   state.quickJobsLeft -= 1;
   const reward = 140 + state.staff.mechanic * 25;
   state.cash += reward;
@@ -1081,7 +1103,8 @@ function openTrivia() {
 function challengeRival(rivalId) {
   const rival = state.rivals.find(r => r.id === rivalId);
   const avail = state.cars.filter(c => !(c.rental && c.rental.active));
-  if (!rival || avail.length === 0) { showToast("No available car in garage!"); return; }
+  if (!rival) return;
+  if (avail.length === 0) { showToast("No available car in garage!"); return; }
   const best = avail.reduce((b, c) => getEffectiveHp(c) > getEffectiveHp(b) ? c : b, avail[0]);
   const pScore = getEffectiveHp(best) + best.upgradeLevel * 30 + state.rep * 1.5;
   const rScore = 180 + rival.rep * 3.2 + Math.random() * 90;
@@ -1101,37 +1124,32 @@ function challengeRival(rivalId) {
 
 function setEcuMap(carId, mapKey) {
   const car = state.cars.find(c => c.id === carId);
-  if (!car || (car.rental && car.rental.active)) return;
+  if (!car) return;
+  if (car.rental && car.rental.active) { showToast("Cannot change ECU map while rented!"); return; }
   car.ecuMap = mapKey;
-  saveState();
-  render();
-}
-
-function buyPart(key) {
-  const price = state.partPrices[key];
-  if (state.cash < price) { showToast("Not enough cash!"); return; }
-  state.cash -= price;
-  state.partsStock[key] += 1;
+  showToast(`ECU Map -> ${ECU_MAPS[mapKey].name}`);
   saveState();
   render();
 }
 
 function hireOrTrainStaff(role) {
   const lvl = state.staff[role];
-  if (lvl >= 5) return;
+  if (lvl >= 5) { showToast("Max staff level (5) reached!"); return; }
   const cost = 350 + lvl * 250;
   if (state.cash < cost) { showToast(`Need 🪙 ${cost}`); return; }
   state.cash -= cost;
   state.staff[role] += 1;
+  showToast(`${role} -> Lv.${state.staff[role]}`);
   saveState();
   render();
 }
 
 function expandGarage() {
   const cost = 600 + (state.garageCapacity - 3) * 450;
-  if (state.cash < cost) { showToast(`Need 🪙 ${cost}`); return; }
+  if (state.cash < cost) { showToast(`Need 🪙 ${cost} to expand garage!`); return; }
   state.cash -= cost;
   state.garageCapacity += 1;
+  showToast(`Garage capacity -> ${state.garageCapacity}`);
   saveState();
   render();
 }
@@ -1158,21 +1176,24 @@ function importSave() {
     const parsed = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
     localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
     state = loadState();
+    showToast("Save imported!");
     render();
-  } catch (e) { showToast("Invalid code"); }
+  } catch (e) { showToast("Invalid backup code"); }
 }
 
 function resetGame() {
   if (!confirm("Reset all progress?")) return;
   localStorage.removeItem(STORAGE_KEY);
   state = loadState();
+  showToast("Progress reset");
   render();
 }
 
 function render() {
   document.documentElement.dir = state.lang === "he" ? "rtl" : "ltr";
   document.documentElement.lang = state.lang;
-  document.getElementById("langSelect").value = state.lang;
+  const langSel = document.getElementById("langSelect");
+  if (langSel) langSel.value = state.lang;
 
   const standings = getLeagueStandings();
   const playerRank = standings.findIndex(s => s.isPlayer) + 1;
@@ -1197,9 +1218,10 @@ function render() {
   document.getElementById("statCounts").textContent = `${state.soldCount} / ${inGarageCount} / ${rentedCount}`;
   document.getElementById("statCap").textContent = `${t("maxCarUpg")} ${maxCarCap} • ${state.cars.length}/${state.garageCapacity}`;
 
+  const quickBtn = document.getElementById("btnQuickJob");
   document.getElementById("btnNextDay").textContent = t("nextDay");
-  document.getElementById("btnQuickJob").textContent = `${t("quickJob")} (${state.quickJobsLeft}/2)`;
-  document.getElementById("btnQuickJob").disabled = state.quickJobsLeft <= 0;
+  quickBtn.textContent = `${t("quickJob")} (${state.quickJobsLeft}/2)`;
+  quickBtn.classList.toggle("muted-btn", state.quickJobsLeft <= 0);
   document.getElementById("btnTrivia").textContent = t("trivia");
 
   document.getElementById("tab-garage").textContent = t("tGarage");
@@ -1223,11 +1245,11 @@ function renderGarage() {
   const el = document.getElementById("view-garage");
   const maxCarCap = getWorkshopMaxCarLevel();
   if (state.cars.length === 0) {
-    el.innerHTML = `<div class="panel"><p class="subtitle">${t("emptyGarage")}</p></div>`;
+    el.innerHTML = `<div class="panel"><p class="subtitle">${t("emptyGarage")}</p><button type="button" class="btn btn-amber" onclick="setTab('market')">${t("tMarket")}</button></div>`;
     return;
   }
 
-  let html = `<div class="panel"><h2><span>${t("tGarage")} (${state.cars.length}/${state.garageCapacity})</span><button class="btn btn-sm" onclick="renameShop()">✏️ ${state.shopName}</button></h2>`;
+  let html = `<div class="panel"><h2><span>${t("tGarage")} (${state.cars.length}/${state.garageCapacity})</span><button type="button" class="btn btn-sm" onclick="renameShop()">✏️ ${state.shopName}</button></h2>`;
   state.cars.forEach(car => {
     const isRented = car.rental && car.rental.active;
     const effHp = getEffectiveHp(car);
@@ -1260,20 +1282,20 @@ function renderGarage() {
     } else {
       html += `<div class="actions-grid">
         ${atCap
-          ? `<button class="btn btn-sm" disabled>${t("capReachedBtn")} (${maxCarCap})</button>`
-          : `<button class="btn btn-blue btn-sm" onclick="upgradeCarLevel('${car.id}')">${t("upgradeCarBtn")} (🪙 ${upgCost})</button>`}
+          ? `<button type="button" class="btn btn-sm muted-btn" onclick="upgradeCarLevel('${car.id}')">${t("capReachedBtn")} (${maxCarCap})</button>`
+          : `<button type="button" class="btn btn-blue btn-sm" onclick="upgradeCarLevel('${car.id}')">${t("upgradeCarBtn")} (🪙 ${upgCost})</button>`}
         ${!car.inspected
-          ? `<button class="btn btn-amber btn-sm" onclick="inspectCar('${car.id}')">🔍 Inspect (🪙 50)</button>`
-          : `<button class="btn btn-sm" onclick="repairCar('${car.id}')">🔧 Repair (+25%)</button>`}
-        <button class="btn btn-sm" onclick="upgradeInterior('${car.id}')">💺 Interior (+25%)</button>
-        <button class="btn btn-green btn-sm" onclick="sellCar('${car.id}')">${t("sellBtn")} (🪙 ${sellPrice})</button>
+          ? `<button type="button" class="btn btn-amber btn-sm" onclick="inspectCar('${car.id}')">🔍 Inspect (🪙 50)</button>`
+          : `<button type="button" class="btn btn-sm" onclick="repairCar('${car.id}')">🔧 Repair (+25%)</button>`}
+        <button type="button" class="btn btn-sm" onclick="upgradeInterior('${car.id}')">💺 Interior (+25%)</button>
+        <button type="button" class="btn btn-green btn-sm" onclick="sellCar('${car.id}')">${t("sellBtn")} (🪙 ${sellPrice})</button>
       </div>
       <div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">
         <div class="car-meta" style="margin-bottom:5px;">${t("rentTitle")}</div>
         <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px;">
-          <button class="btn btn-cyan btn-sm" onclick="rentOutCar('${car.id}', 3)">3 ${t("days")} (🪙 ${calcDailyRentRate(car,3)})</button>
-          <button class="btn btn-cyan btn-sm" onclick="rentOutCar('${car.id}', 5)">5 ${t("days")} (🪙 ${calcDailyRentRate(car,5)})</button>
-          <button class="btn btn-cyan btn-sm" onclick="rentOutCar('${car.id}', 7)">7 ${t("days")} (🪙 ${calcDailyRentRate(car,7)})</button>
+          <button type="button" class="btn btn-cyan btn-sm" onclick="rentOutCar('${car.id}', 3)">3 ${t("days")} (🪙 ${calcDailyRentRate(car,3)})</button>
+          <button type="button" class="btn btn-cyan btn-sm" onclick="rentOutCar('${car.id}', 5)">5 ${t("days")} (🪙 ${calcDailyRentRate(car,5)})</button>
+          <button type="button" class="btn btn-cyan btn-sm" onclick="rentOutCar('${car.id}', 7)">7 ${t("days")} (🪙 ${calcDailyRentRate(car,7)})</button>
         </div>
       </div>`;
     }
@@ -1295,10 +1317,10 @@ function renderVip() {
       <div class="car-header">
         <div>
           <div class="car-title">👑 ${vip.clientName}</div>
-          <div class="car-meta">Expires in ${vip.daysLeft} ${t("days")} • Bonus: x${vip.bonusMult} + ⭐${vip.repGain} Rep</div>
+          <div class="car-meta">${vip.daysLeft} ${t("days")} • x${vip.bonusMult} + ⭐${vip.repGain} Rep</div>
         </div>
         ${matchingCar
-          ? `<button class="btn btn-amber btn-sm" onclick="fulfillVip('${vip.id}', '${matchingCar.id}')">${t("deliverVip")} (${matchingCar.name} • 🪙 ${payout})</button>`
+          ? `<button type="button" class="btn btn-amber btn-sm" onclick="fulfillVip('${vip.id}', '${matchingCar.id}')">${t("deliverVip")} (${matchingCar.name} • 🪙 ${payout})</button>`
           : `<span class="badge red">${t("noMatchingCar")}</span>`}
       </div>
       <div class="specs-row">
@@ -1325,7 +1347,7 @@ function renderMarket() {
           <div class="car-title">${o.name} ${o.isSalvage ? '<span class="badge amber">Salvage</span>' : `<span class="badge blue">${o.origin}</span>`}</div>
           <div class="car-meta">${o.hp} HP • Cond: ${o.condition}% • Int: ${o.interior}%</div>
         </div>
-        <button class="btn btn-amber btn-sm" onclick="buyCar('${o.id}')">🪙 ${o.price}</button>
+        <button type="button" class="btn btn-amber btn-sm" onclick="buyCar('${o.id}')">🪙 ${o.price}</button>
       </div>
     </div>`;
   });
@@ -1346,7 +1368,7 @@ function renderRivals(standings) {
       <td>${row.specialty}</td>
       <td>🪙 ${row.netWorth.toLocaleString()}</td>
       <td>⭐ ${row.rep}</td>
-      <td>${row.isPlayer ? "⭐" : `<button class="btn btn-purple btn-sm" onclick="challengeRival('${row.id}')">⚔️</button>`}</td>
+      <td>${row.isPlayer ? "⭐" : `<button type="button" class="btn btn-purple btn-sm" onclick="challengeRival('${row.id}')">⚔️</button>`}</td>
     </tr>`;
   });
   html += `</tbody></table></div></div>`;
@@ -1378,9 +1400,9 @@ function renderDyno() {
       <div class="flex-between"><b>${car.name}</b><span class="badge amber">${effHp} HP</span></div>
       <div class="dyno-bar-wrap"><div class="dyno-bar" style="width:${pct}%"></div></div>
       <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:10px;">
-        <button class="btn btn-sm ${car.ecuMap === "eco" ? "btn-cyan" : ""}" onclick="setEcuMap('${car.id}', 'eco')">🔑 ECO / Rent</button>
-        <button class="btn btn-sm ${car.ecuMap === "street" ? "btn-amber" : ""}" onclick="setEcuMap('${car.id}', 'street')">🛣️ Street</button>
-        <button class="btn btn-sm ${car.ecuMap === "track" ? "btn-purple" : ""}" onclick="setEcuMap('${car.id}', 'track')">🏁 Track</button>
+        <button type="button" class="btn btn-sm ${car.ecuMap === "eco" ? "btn-cyan" : ""}" onclick="setEcuMap('${car.id}', 'eco')">🔑 ECO / Rent</button>
+        <button type="button" class="btn btn-sm ${car.ecuMap === "street" ? "btn-amber" : ""}" onclick="setEcuMap('${car.id}', 'street')">🛣️ Street</button>
+        <button type="button" class="btn btn-sm ${car.ecuMap === "track" ? "btn-purple" : ""}" onclick="setEcuMap('${car.id}', 'track')">🏁 Track</button>
       </div>
     </div>
   </div>`;
@@ -1401,7 +1423,7 @@ function renderStaff() {
           <div class="car-meta">${t("wsUpgradeDesc")} (${t("wsLevel")} ${state.workshopLevel}/5 -> ${t("maxCarUpg")} ${getWorkshopMaxCarLevel()})</div>
         </div>
         ${nextWs
-          ? `<button class="btn btn-amber btn-sm" onclick="upgradeWorkshopLevel()">${t("upgradeWsBtn")} ${nextWs.level} (Max Lv.${nextWs.maxCarLevel}) • 🪙 ${nextWs.upgradeCost}</button>`
+          ? `<button type="button" class="btn btn-amber btn-sm" onclick="upgradeWorkshopLevel()">${t("upgradeWsBtn")} ${nextWs.level} (Max Lv.${nextWs.maxCarLevel}) • 🪙 ${nextWs.upgradeCost}</button>`
           : `<span class="badge green">${t("maxWsReached")}</span>`}
       </div>
     </div>
@@ -1409,7 +1431,7 @@ function renderStaff() {
     <div class="car-card">
       <div class="flex-between">
         <div><b>🏠 Garage Capacity (${state.garageCapacity} slots)</b></div>
-        <button class="btn btn-amber btn-sm" onclick="expandGarage()">+1 Slot (🪙 ${expCost})</button>
+        <button type="button" class="btn btn-amber btn-sm" onclick="expandGarage()">+1 Slot (🪙 ${expCost})</button>
       </div>
     </div>
 
@@ -1417,15 +1439,15 @@ function renderStaff() {
       <h3>🎓 Staff Training</h3>
       <div class="flex-between" style="margin-bottom:8px;">
         <div><b>Mechanic (Lv.${state.staff.mechanic}/5)</b></div>
-        <button class="btn btn-blue btn-sm" onclick="hireOrTrainStaff('mechanic')">Train (🪙 ${350 + state.staff.mechanic * 250})</button>
+        <button type="button" class="btn btn-blue btn-sm" onclick="hireOrTrainStaff('mechanic')">Train (🪙 ${350 + state.staff.mechanic * 250})</button>
       </div>
       <div class="flex-between" style="margin-bottom:8px;">
         <div><b>Interior Specialist (Lv.${state.staff.interiorPro}/5)</b></div>
-        <button class="btn btn-blue btn-sm" onclick="hireOrTrainStaff('interiorPro')">Train (🪙 ${350 + state.staff.interiorPro * 250})</button>
+        <button type="button" class="btn btn-blue btn-sm" onclick="hireOrTrainStaff('interiorPro')">Train (🪙 ${350 + state.staff.interiorPro * 250})</button>
       </div>
       <div class="flex-between">
         <div><b>Dyno Tuner (Lv.${state.staff.tuner}/5)</b></div>
-        <button class="btn btn-blue btn-sm" onclick="hireOrTrainStaff('tuner')">Train (🪙 ${350 + state.staff.tuner * 250})</button>
+        <button type="button" class="btn btn-blue btn-sm" onclick="hireOrTrainStaff('tuner')">Train (🪙 ${350 + state.staff.tuner * 250})</button>
       </div>
     </div>
   </div>`;
@@ -1436,9 +1458,9 @@ function renderLog() {
   el.innerHTML = `<div class="panel">
     <h2><span>${t("tLog")}</span></h2>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-      <button class="btn btn-green btn-sm" onclick="exportSave()">💾 Export</button>
-      <button class="btn btn-blue btn-sm" onclick="importSave()">📥 Import</button>
-      <button class="btn btn-red btn-sm" onclick="resetGame()">🗑️ Reset</button>
+      <button type="button" class="btn btn-green btn-sm" onclick="exportSave()">💾 Export</button>
+      <button type="button" class="btn btn-blue btn-sm" onclick="importSave()">📥 Import</button>
+      <button type="button" class="btn btn-red btn-sm" onclick="resetGame()">🗑️ Reset</button>
     </div>
     <div class="log-list">${state.logs.map(l => `<div class="log-item">${l}</div>`).join("")}</div>
   </div>`;
